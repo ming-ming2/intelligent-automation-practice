@@ -1,10 +1,7 @@
-"""유형별 필수 근거 항목.
+"""공식 문서 5종의 범위에서 문의 유형별 필수 근거 항목을 정의한다.
 
-근거가 충분한지는 LLM에게 묻지 않고, 이 항목이 모두 채워졌는지로 판단한다.
-LLM은 어느 문서 조각이 어느 항목에 해당하는지만 고른다. 「충분한가」를 열어 두고
-물었더니 수집한 문서에 없는 내용까지 요구하며 재검색을 소진했다(TC-01 첫 실행).
-
-항목은 수집한 공식 문서 5종이 다루는 범위 안에서 정한다.
+LLM은 항목별 근거를 고른다. 시스템은 모든 필수 항목에 근거가 있는지 판정한다.
+초기 TC-01에서는 수집 문서의 범위를 벗어난 근거를 요구해 재검색 한도에 도달했다.
 """
 
 from typing import NamedTuple
@@ -12,7 +9,7 @@ from typing import NamedTuple
 
 class EvidenceTopic(NamedTuple):
     name: str
-    query: str | None  # 첫 검색에 함께 넣는 고정 검색어. None이면 분류 단계의 검색어만 쓴다.
+    query: str | None  # 설정된 고정 검색어는 분류 단계에서 생성한 검색어와 함께 첫 검색에 사용한다.
 
 
 EVIDENCE_TOPICS: dict[str, tuple[EvidenceTopic, ...]] = {

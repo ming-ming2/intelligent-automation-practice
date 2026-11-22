@@ -1,4 +1,7 @@
-"""보고서 근거의 규칙 검사. 의미상 뒷받침 여부는 validate_report Node가 LLM으로 따로 본다."""
+"""보고서의 인용 존재 여부와 조문 적용 대상을 규칙으로 검사한다.
+
+인용 내용이 안내를 뒷받침하는지는 validate_report에서 LLM으로 검증한다.
+"""
 
 from typing import Any
 

@@ -1,4 +1,4 @@
-"""TC-07. 보고서의 인용 오류(존재하지 않는 근거 번호)를 감지하고 재작성으로 보낸다."""
+"""존재하지 않는 근거의 인용을 검출하고 재작성으로 분기하는지 검증한다(TC-07)."""
 
 from app.agent.graph import build_graph
 from app.agent.nodes.report import create_draft
@@ -20,7 +20,7 @@ def test_out_of_range_reference_is_caught_and_routed_to_rewrite(fake_llm, found_
 
     assert result["validation_result"]["passed"] is False
     assert "1번 안내가 검색되지 않은 근거(없는 번호 7)를 인용했습니다." in result["validation_result"]["issues"]
-    # 규칙 검사에서 걸리면 LLM 검증을 부르지 않는다. 호출은 초안 작성 1회뿐이다.
+    # 인용 오류는 규칙으로 검출한다. LLM 호출은 초안 작성에만 한 차례 발생한다.
     assert [schema for schema, _, _ in fake_llm.calls] == [DraftContent]
     assert route_validation(state | result) == "rewrite"
 

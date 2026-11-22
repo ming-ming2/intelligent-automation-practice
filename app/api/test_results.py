@@ -11,7 +11,7 @@ router = APIRouter(tags=["test-results"])
 
 @router.get("/test-results")
 def list_test_results() -> list[dict[str, Any]]:
-    """시나리오별 가장 최근 실행 결과. 보고서 내용 판정(✅·⚠️·❌)은 사람이 하므로 TEST_PLAN에만 있다."""
+    """시나리오별 최신 실행 결과를 반환한다. 보고서 내용의 수동 검토 기록은 TEST_PLAN에 정리한다."""
     scenarios = json.loads(SCENARIOS_PATH.read_text(encoding="utf-8"))
     latest = {path.stem.split("_")[0]: path for path in sorted(RESULTS_DIR.glob("TC-*_*.json"))}
     rows = []
@@ -29,7 +29,7 @@ def list_test_results() -> list[dict[str, Any]]:
 
 
 def read_result(path: Path, scenario: dict[str, Any]) -> dict[str, Any]:
-    """결과 파일 하나를 읽는다. 읽지 못한 파일은 그 시나리오에만 read_error로 표시하고, 성공으로 보지 않는다."""
+    """시나리오 결과를 읽는다. 파일을 읽지 못하면 해당 시나리오에 read_error를 표시한다."""
     try:
         record = json.loads(path.read_text(encoding="utf-8"))
         state = record["state"]

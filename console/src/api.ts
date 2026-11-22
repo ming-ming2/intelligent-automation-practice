@@ -1,4 +1,4 @@
-/** 백엔드 /api 호출과 응답 형식. 형식은 docs/ARCHITECTURE.md 4·10·12절을 따른다. */
+/** 웹 콘솔의 API 호출과 응답 형식. 필드 정의는 ARCHITECTURE 4·10·12절을 참조한다. */
 
 export type CaseStatus =
   | 'RUNNING'
@@ -82,7 +82,7 @@ export interface ReviewRecord {
   feedback: string
 }
 
-/** 보고서 초안. 담당자 승인 뒤의 최종 보고서는 FinalReport다(ARCHITECTURE 10절). */
+/** 보고서 초안 형식. 담당자 승인 후에는 FinalReport에 검증·검토 이력을 추가한다. */
 export interface Report {
   case_id: string
   case_type: string
@@ -126,7 +126,7 @@ export interface CaseState {
   execution_trace: TraceEntry[]
 }
 
-/** 지금 기다리는 입력. id는 답변·검토 요청에 함께 보내, 지난 대기에 대한 늦은 요청을 서버가 거른다. */
+/** 현재 대기 중인 입력. 요청에 id를 포함해 서버가 이미 처리한 대기 상태의 재제출을 구분한다. */
 export type Waiting =
   | { id: string; kind: 'clarification'; questions: string[] }
   | { id: string; kind: 'review'; draft_report: Report; validation_result: ValidationRecord }

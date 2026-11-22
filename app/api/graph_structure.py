@@ -10,7 +10,7 @@ router = APIRouter(tags=["graph"])
 
 @cache
 def drawable_graph() -> dict[str, Any]:
-    """Graph의 Node와 Edge. 조건부 Edge의 label은 분기 함수가 돌려주는 값(예: emergency)이다."""
+    """그래프의 노드와 연결을 반환한다. 조건부 연결에는 분기 함수의 결과를 표시한다."""
     drawable = build_graph().get_graph()
     return {
         "nodes": list(drawable.nodes),

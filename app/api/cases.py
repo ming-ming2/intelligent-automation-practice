@@ -16,11 +16,11 @@ class NewCase(BaseModel):
 
 
 class Answer(BaseModel):
-    """interrupt_id는 사례 상세의 waiting.id다. 지난 대기에 대한 늦은 요청을 거르는 데 쓴다."""
+    """현재 추가 질문의 waiting.id를 확인해 이전 질문에 대한 요청을 차단한다."""
 
     model_config = ConfigDict(str_strip_whitespace=True)
     interrupt_id: str
-    answer: str = Field(max_length=INPUT_LIMIT)  # 빈 답변은 무응답으로 처리된다(hold_case)
+    answer: str = Field(max_length=INPUT_LIMIT)  # 빈 답변은 무응답으로 처리한다(hold_case).
 
 
 class Review(BaseModel):

@@ -13,7 +13,7 @@ const router = useRouter()
 const cases = ref<CaseSummary[] | null>(null)
 const failure = ref('')
 
-/** 진행 중인 사례가 있거나 조회에 실패하면 5초 뒤 다시 읽는다. */
+/** 진행 중인 사례가 있거나 조회가 실패하면 5초 뒤 다시 조회한다. */
 const { refresh } = usePolling(async (isLatest) => {
   try {
     const loaded = await api.listCases()
@@ -30,7 +30,7 @@ const { refresh } = usePolling(async (isLatest) => {
 
 onMounted(refresh)
 
-/** 주소의 ?status=A,B 로 거른다. 대시보드의 숫자를 누르면 이 주소로 온다. */
+/** 대시보드의 상태별 집계에서 전달한 쿼리 매개변수로 사례를 필터링한다. */
 const statusFilter = computed(() => {
   const value = route.query.status
   return typeof value === 'string' && value ? (value.split(',') as CaseStatus[]) : []

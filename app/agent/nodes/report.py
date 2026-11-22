@@ -1,4 +1,4 @@
-"""보고서 초안 작성·재작성·수정·확정. 보고서 항목은 설계 문서 14장의 권장 구성을 따른다."""
+"""보고서 초안 작성, 재작성, 수정, 확정. 보고서 필드는 ARCHITECTURE 10절을 참조한다."""
 
 from typing import Any
 
@@ -49,10 +49,9 @@ def create_draft(state: SafeFindState) -> dict[str, Any]:
 
 
 def rewrite_draft(state: SafeFindState) -> dict[str, Any]:
-    """근거 검증에 실패한 초안을 지적 사항대로 고친다. 근거는 이미 충분하므로 재검색하지 않는다.
+    """근거 검증 지적 사항을 반영해 초안을 재작성한다.
 
-    담당자 수정 의견이 있으면 함께 넘긴다. 빠뜨리면 수정 후 재작성에서 담당자의 요청이
-    되돌려진다(TEST_PLAN 실패 사례 3).
+    담당자 수정 의견도 전달해 앞서 반영한 요구사항을 유지한다(TEST_PLAN 실패 사례 3).
     """
     issues = state["validation_result"]["issues"]
     feedbacks = {"근거 검증 지적 사항": "\n".join(issues)}
@@ -91,7 +90,7 @@ def finalize_report(state: SafeFindState) -> dict[str, Any]:
 
 
 def rewritten(state: SafeFindState, feedbacks: dict[str, str]) -> dict[str, Any]:
-    """feedbacks의 각 항목(제목: 내용)을 지적 사항으로 넘겨 현재 초안을 고친다."""
+    """feedbacks의 제목과 내용을 LLM에 전달해 현재 초안을 수정한다."""
     docs = relevant_docs(state)
     number_of = {doc["chunk_id"]: number for number, doc in enumerate(docs, start=1)}
     current = state["draft_report"]
@@ -115,9 +114,9 @@ def relevant_docs(state: SafeFindState) -> list[dict[str, Any]]:
 
 
 def assemble_report(state: SafeFindState, draft: DraftContent, docs: list[dict[str, Any]]) -> dict[str, Any]:
-    """LLM이 쓴 부분(요약·안내·미확인 사항)에 State의 사실 정보를 붙인다.
+    """LLM이 작성한 요약, 대응 안내, 미확인 사항을 사례 상태와 결합한다.
 
-    안내의 근거 번호(refs)는 LLM에 보여 준 docs의 순서대로 chunk_id로 바꾼다.
+    안내의 인용 번호는 근거 목록의 순서에 따라 chunk_id로 변환한다.
     """
     guidance = [{"text": item.text, "chunk_ids": chunk_ids_for(item.refs, docs)} for item in draft.guidance]
     docs_by_id = {doc["chunk_id"]: doc for doc in docs}

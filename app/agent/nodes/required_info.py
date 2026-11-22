@@ -47,7 +47,7 @@ def check_required_info(state: SafeFindState) -> dict[str, Any]:
 
 
 def request_more_info(state: SafeFindState) -> dict[str, Any]:
-    """질문을 내보내고 실행을 멈춘다. 답변은 Command(resume={"answer": ...})로 받는다."""
+    """추가 질문을 제시하고 실행을 일시 중단한다. 답변은 Command(resume={"answer": ...})로 받는다."""
     questions = [fact.question for fact in missing_facts(state)]
     reply = interrupt({"kind": "clarification", "questions": questions})
     answer = str(reply.get("answer") or "").strip()

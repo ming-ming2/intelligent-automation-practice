@@ -1,7 +1,6 @@
-"""LLM이 돌려주는 구조화된 출력의 형식.
+"""LLM의 구조화된 응답을 정의한다.
 
-OpenAI structured output(strict)에 맞추기 위해 모든 필드를 필수로 두고,
-값이 없을 수 있는 필드는 None을 허용하는 타입으로 둔다.
+응답 스키마의 필드는 모두 필수다. 정보가 없을 수 있는 필드에는 None을 허용한다.
 """
 
 from typing import Literal

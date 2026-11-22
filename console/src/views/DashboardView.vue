@@ -14,7 +14,7 @@ const casesFailure = ref('')
 const tests = ref<TestResult[] | null>(null)
 const testsFailure = ref('')
 
-/** 사례는 진행 중인 사례가 있거나 실패했을 때 5초마다 다시 읽는다. 테스트 결과와는 따로 읽는다. */
+/** 사례 조회는 테스트 결과 조회와 독립적으로 실행한다. 진행 중인 사례가 있거나 조회가 실패하면 5초 뒤 다시 조회한다. */
 const { refresh } = usePolling(async (isLatest) => {
   try {
     const loaded = await api.listCases()
@@ -43,7 +43,6 @@ onMounted(() => {
   loadTests()
 })
 
-/** 담당자가 처리할 사례. 대시보드에서 가장 크게 보인다. */
 const ACTION_TILES: Tile[] = [
   { label: '답변 대기', statuses: ['WAITING_INFO'] },
   { label: '검토 대기', statuses: ['WAITING_REVIEW'] },

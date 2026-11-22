@@ -5,7 +5,7 @@ import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 interface NavItem {
   name: string
   label: string
-  /** 이 화면에 있을 때도 메뉴를 고른 상태로 둔다(상세 화면 등). */
+  /** 같은 메뉴를 활성 상태로 표시할 상세 화면의 라우트 이름. */
   alsoActiveOn?: string[]
 }
 

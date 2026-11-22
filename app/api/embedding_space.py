@@ -21,7 +21,7 @@ def normalized(rows):
 
 
 def projection():
-    """Fit PCA to the indexed document vectors and cache the fit by corpus contents."""
+    """적재된 문서 임베딩으로 PCA 변환을 계산한다. 발췌문과 임베딩이 같으면 계산 결과를 재사용한다."""
     global cached_projection
     with projection_lock:
         store = vector_store()
@@ -41,7 +41,7 @@ def projection():
         centered = unit - center
         _, singular, axes = np.linalg.svd(centered, full_matrices=False)
         basis = axes[:3].T
-        # Give the principal axes a repeatable sign for the same corpus.
+        # 같은 발췌문 집합에서 주성분 축의 방향을 일정하게 유지한다.
         basis *= np.where(basis[np.abs(basis).argmax(axis=0), np.arange(basis.shape[1])] < 0, -1, 1)
         coords = centered @ basis
         variance = float(np.square(singular).sum())
@@ -90,7 +90,7 @@ def retrieval_space(case_id: str) -> dict[str, Any]:
         assessment = assessments.get(entry["round"])
         if assessment is not None:
             if "candidate_chunk_ids" not in assessment:
-                # Older round records can be reconstructed from this round's hits and the prior accepted evidence.
+                # 이전 형식의 기록은 해당 차수의 검색 결과와 직전 차수의 채택 근거로 판단 대상을 복원한다.
                 hits = (hit["chunk_id"] for query in queries for hit in query["hits"])
                 assessment = {**assessment, "candidate_chunk_ids": list(dict.fromkeys([*carried_ids, *hits]))}
             carried_ids = assessment["relevant_chunk_ids"]

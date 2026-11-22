@@ -9,10 +9,9 @@ REVIEW_DECISIONS = {"APPROVED", "REVISION_REQUESTED", "REJECTED"}
 
 
 def human_review(state: SafeFindState) -> dict[str, Any]:
-    """초안을 내보내고 실행을 멈춘다.
+    """보고서 초안을 제시하고 담당자 검토를 기다린다.
 
-    결정은 Command(resume={"status": ..., "feedback": ...})로 받는다.
-    검토 불가는 REJECTED로 보낸다.
+    결정과 의견은 Command(resume={"status": ..., "feedback": ...})로 받는다.
     """
     decision = interrupt(
         {

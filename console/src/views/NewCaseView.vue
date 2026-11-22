@@ -14,11 +14,11 @@ onMounted(async () => {
   try {
     scenarios.value = await api.listTestResults()
   } catch {
-    // 시나리오 목록은 입력을 돕는 것이라, 못 불러와도 문의는 쓸 수 있다.
+    // 시나리오 목록 조회가 실패해도 문의를 직접 입력할 수 있다.
   }
 })
 
-/** 작성 중인 문의가 있으면 바꾸기 전에 확인한다. 취소하면 선택을 되돌린다. */
+/** 작성 중인 문의를 시나리오 예시로 바꾸기 전에 확인한다. */
 function useScenario(event: Event) {
   const select = event.target as HTMLSelectElement
   const scenario = scenarios.value.find((item) => item.id === select.value)

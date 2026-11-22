@@ -20,7 +20,10 @@ VALIDATE_INSTRUCTIONS = f"""\
 
 
 def validate_report(state: SafeFindState) -> dict[str, Any]:
-    """규칙 검사(인용 존재 여부, 조문 적용 대상)를 먼저 하고, 통과하면 LLM으로 뒷받침 여부와 적용 여부를 본다."""
+    """인용 근거의 존재와 조문 적용 대상을 규칙으로 검사한다.
+
+    규칙을 통과하면 LLM으로 인용이 안내를 뒷받침하고 해당 사안에 적용되는지 검증한다.
+    """
     guidance = state["draft_report"]["guidance"]
     docs = state["retrieved_docs"]
     if not guidance:

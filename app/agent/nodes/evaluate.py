@@ -20,9 +20,9 @@ EVALUATE_INSTRUCTIONS = f"""\
 
 
 def evaluate_evidence(state: SafeFindState) -> dict[str, Any]:
-    """필수 근거 항목이 모두 채워졌을 때만 충분으로 본다. 판단은 규칙이 하고 LLM은 대응만 고른다.
+    """적용 대상이 다른 조문을 제외하고 LLM으로 항목별 근거를 선택한다.
 
-    이 유형에 적용되지 않는 조문(article_scopes)은 LLM에게 보여 주기 전에 뺀다.
+    모든 필수 항목에 근거가 있을 때 충분하다고 판정한다.
     """
     case_type = state["case_type"]
     docs = [doc for doc in state["retrieved_docs"] if applies_to(doc, case_type)]

@@ -23,6 +23,6 @@ def embeddings() -> OpenAIEmbeddings:
 
 
 def ask(schema: type[Schema], instructions: str, content: str) -> Schema:
-    """지시문과 입력을 주고 schema 형식의 구조화된 응답을 받는다."""
+    """지시문과 입력을 전달하고 지정된 스키마의 응답을 반환한다."""
     model = chat_model().with_structured_output(schema)
     return model.invoke([("system", instructions), ("human", redact_identifiers(content))])

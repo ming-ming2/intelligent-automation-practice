@@ -9,17 +9,17 @@ import { nodeLabel, ROUTE_LABELS } from '@/labels'
 
 const props = defineProps<{
   graph: GraphStructure
-  /** 실행된 Node 순서. 실행된 Node와 그 사이의 Edge를 강조한다. */
+  /** 실행 순서에 따라 거친 노드와 연결선을 강조한다. */
   path?: string[]
-  /** 지금 실행 중이거나 멈춰 있는 Node. */
+  /** 현재 실행 중이거나 중단된 노드. */
   current?: string | null
 }>()
 
 type Column = 'left' | 'main' | 'right'
 type Cell = [Column, number]
 
-// 업무 흐름이 위에서 아래로 읽히도록 직접 배치한다. 자동 배치는 되돌아오는 Edge가 많아 엉킨다.
-// 가운데 열은 기본 흐름, 오른쪽 열은 되돌아오는 단계, 왼쪽 열은 보류로 이어지는 추가 질문과 보류 종료다.
+// 기본 흐름은 가운데, 재검색과 재작성처럼 되돌아오는 분기는 오른쪽에 둔다.
+// 추가 질문과 보류는 왼쪽에 배치한다.
 const LAYOUT: Record<string, Cell> = {
   __start__: ['main', 0],
   check_urgency: ['main', 1],
@@ -41,22 +41,22 @@ const LAYOUT: Record<string, Cell> = {
   __end__: ['main', 11],
 }
 const COLUMN_X: Record<Column, number> = { left: 0, main: 292, right: 584 }
-// 행 사이 간격(36px)은 가운데 열 Edge의 라벨 위아래로 선과 화살표가 보이도록 잡는다.
+// 행 사이에 연결선의 분기명과 화살표를 표시할 공간을 둔다.
 const ROW = 80
 const NODE_HEIGHT = 44
-// Edge가 Node에서 꺾이기 전까지 곧게 나가는 길이. 행 사이 간격의 절반보다 짧아야 Edge가 되돌아 꺾이지 않는다.
+// 연결선의 꺾임 여백은 행 간격의 절반보다 작게 두어 선이 역방향으로 꺾이지 않도록 한다.
 const BEND_OFFSET = 12
 
-// fitView는 그래프 둘레에 10% 여백을 둔다. 이 높이면 확대 1배로 들어간다.
+// 그래프의 높이에 fitView 여백을 포함한다.
 const LAST_ROW = Math.max(...Object.values(LAYOUT).map(([, row]) => row))
 const HEIGHT = Math.ceil((LAST_ROW * ROW + NODE_HEIGHT) * 1.1) + 8
 
-// 도착 Node 이름이 분기 뜻을 그대로 말하는 라벨은 생략한다(보류 → 보류 종료, 정보 확인 → 필수 정보 확인).
+// 도착 노드와 의미가 겹치는 분기명은 생략한다.
 const IMPLIED_LABELS = new Set(['hold', 'check_info'])
 
 /**
- * Edge가 Node의 어느 면으로 나가고 들어올지 정한다. 같은 열은 아래에서 위로 잇고, 옆 열과는 옆면끼리 잇는다.
- * 옆면은 나가는 쪽과 들어오는 쪽의 높이가 달라, 두 Node를 오가는 Edge가 겹치지 않는다.
+ * 출발·도착 노드의 열과 행에 따라 연결점을 고른다.
+ * 양방향 연결은 들어오는 선과 나가는 선이 겹치지 않도록 서로 다른 연결점을 사용한다.
  */
 function handlesFor(source: string, target: string): [string, string] {
   const [fromColumn, fromRow]: Cell = LAYOUT[source] ?? ['main', 0]
@@ -118,7 +118,7 @@ const edges = computed<Edge[]>(() =>
       label,
       labelBgPadding: [4, 1] as [number, number],
       labelBgBorderRadius: 3,
-      // 라벨이 다른 Edge의 선에 가리지 않도록 라벨 있는 Edge를 위에 그린다.
+      // 분기명이 다른 연결선에 가리지 않도록 위에 그린다.
       zIndex: label ? 2 : isTraversed ? 1 : 0,
       class: classes.join(' '),
       markerEnd: {
@@ -159,7 +159,7 @@ const edges = computed<Edge[]>(() =>
 </template>
 
 <style>
-/* vue-flow가 그리는 요소라 scoped로는 닿지 않는다. .flow-graph 아래로 범위를 묶는다. */
+/* Vue Flow가 생성하는 요소에는 .flow-graph 범위에서 스타일을 적용한다. */
 .flow-graph .vue-flow__node.flow-node {
   display: flex;
   align-items: center;
@@ -186,7 +186,7 @@ const edges = computed<Edge[]>(() =>
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
-/* 연결점은 Edge를 잇는 데만 쓴다. 사용자가 Edge를 만들 수 없으므로 감춘다. */
+/* 연결 편집을 제공하지 않으므로 연결점은 숨긴다. */
 .flow-graph .vue-flow__handle {
   opacity: 0;
   pointer-events: none;
@@ -200,7 +200,7 @@ const edges = computed<Edge[]>(() =>
   stroke-dasharray: 5 4;
 }
 
-/* 보류 Edge는 여러 Node에서 한 줄로 모인다. 점선이 겹쳐 어지럽지 않게 옅은 실선으로 그린다. */
+/* 보류로 이어지는 연결선은 여러 노드에서 합류하므로 옅은 실선으로 표시한다. */
 .flow-graph .vue-flow__edge.is-hold .vue-flow__edge-path {
   stroke: var(--border-color);
   stroke-dasharray: none;

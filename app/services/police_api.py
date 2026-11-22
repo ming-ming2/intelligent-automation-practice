@@ -1,8 +1,6 @@
-"""경찰청 안전Dream 공개 API 클라이언트.
+"""경찰청 안전Dream 실종경보·실종검색 API 클라이언트.
 
-실종경보(amberList)와 실종검색(findChildList)을 조회하고, 원본 응답 대신
-팀 공통 형식(PoliceApiResult)으로 돌려준다. 개인 식별에 쓰일 수 있는 항목
-(이름, 사진, 신체 특징)은 버리고 KEPT_FIELDS만 남긴다.
+사례 조회 결과는 PoliceApiResult로 정리한다. 개별 항목은 이름, 사진, 신체 특징을 제외하고 KEPT_FIELDS만 반환한다.
 """
 
 import json
@@ -24,7 +22,7 @@ TARGET_LABELS: dict[Target, str] = {"ALERT": "실종경보", "SEARCH": "실종�
 SOURCE = "SAFE182_PUBLIC_API"
 ROW_SIZE = 20
 
-# writngTrgetDscds 코드: 010 정상아동(18세미만), 060 지적장애인, 070 치매질환자
+# writngTrgetDscds 대상 코드: 010 아동(18세 미만), 060 지적장애인, 070 치매질환자.
 TARGET_CODES = {
     "FOUND_CHILD": ["010"],
     "MISSING_CHILD": ["010"],
@@ -64,7 +62,7 @@ def build_conditions(target: Target, case_type: str, seen_place: str | None) -> 
     if seen_place:
         conditions["occrAdres"] = seen_place[:100]
     if target == "ALERT":
-        # 명세상 필수 항목이라 보낸다. 실제 호출에서 날짜를 바꿔도 결과가 같아, 조회 결과에는 영향이 없다.
+        # 실종경보 API의 필수 항목이다. 기존 호출에서는 날짜를 바꿔도 응답 결과가 같았다.
         conditions["occrde"] = _now().strftime("%Y%m%d")
     return conditions
 
@@ -105,7 +103,7 @@ class Safe182Client:
 
 
 class MockPoliceApiClient:
-    """인증키 발급 전과 테스트에서 쓰는 모의 클라이언트. 응답은 가상 데이터다."""
+    """인증키 없이 가상 응답으로 사례 처리와 예외 분기를 검증하는 클라이언트."""
 
     def __init__(self, records_path: Path, mode: str) -> None:
         self.records_path = records_path

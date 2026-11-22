@@ -76,7 +76,7 @@ def live_counts(client: Safe182Client, source: Target, target: RegionTarget):
             sha256(json.dumps(item, sort_keys=True).encode()).digest() for item in items
         )
         if seen.intersection(page_keys):
-            # Overlapping pages cannot certify the totals. Keep only earlier verified pages.
+            # 응답이 이전 페이지와 겹치면 확인된 페이지까지만 집계한다.
             break
         seen.update(page_keys)
         received += len(items)

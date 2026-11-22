@@ -1,10 +1,7 @@
-"""Console이 다루는 사례의 실행과 조회.
+"""웹 콘솔의 사례 실행, 조회, 재개를 관리한다.
 
-Graph 실행은 1~3분 걸리므로 요청 스레드가 아니라 백그라운드 스레드에서 돌린다.
-Checkpointer(SQLite)가 Node마다 State를 저장하므로, 실행 중에 조회해도 지금까지의 실행 기록이 보인다.
-사례 목록과 실행 오류는 Checkpointer와 별도의 SQLite 표에 둔다.
-
-실행 중인 사례는 프로세스 메모리(running)로만 안다. 그래서 서버는 worker 하나로 띄운다.
+LangGraph는 백그라운드 스레드에서 실행하며, SQLite 체크포인트를 통해 진행 상태를 조회한다.
+사례 목록과 오류는 별도의 SQLite 파일에 저장한다. 실행 중인 사례는 프로세스 메모리에서 관리하므로 워커는 하나로 실행한다.
 """
 
 import logging
@@ -34,7 +31,7 @@ class CaseNotFound(Exception):
 
 
 class CaseNotWaiting(Exception):
-    """사례가 실행 중이거나, 요청이 가리키는 대기(interrupt)가 지금의 대기가 아니다."""
+    """사례가 실행 중이거나 요청이 현재 대기 중인 입력과 일치하지 않을 때 발생한다."""
 
 
 class CaseStore:
@@ -83,8 +80,7 @@ class CaseStore:
 
     def detail(self, case_id: str) -> dict[str, Any]:
         row = self._row(case_id)
-        # 실행 여부를 snapshot보다 먼저 읽는다. 반대 순서면, 그 사이에 실행이 끝났을 때
-        # 끝나기 전의 snapshot을 「실행 스레드 없음」과 묶어 STOPPED로 잘못 판정한다.
+        # 실행 여부를 체크포인트보다 먼저 읽어, 조회 도중 완료된 사례를 STOPPED로 잘못 판정하는 상황을 방지한다.
         running = case_id in self.running
         snapshot = self._snapshot(case_id)
         interrupt = snapshot.interrupts[0] if snapshot.interrupts and not running else None
@@ -92,9 +88,9 @@ class CaseStore:
         return {
             **self._summary(row, snapshot, running),
             "waiting": {"id": interrupt.id, **interrupt.value} if interrupt else None,
-            # 실행 기록은 Node가 끝나야 남으므로, 지금 실행 중이거나 멈춘 Node는 next로 알려 준다.
+            # 실행 기록은 노드가 끝난 뒤에 남는다. 실행 중이거나 중단된 위치는 next로 전달한다.
             "next": list(snapshot.next),
-            # 보고서 없이 보류되어도 공개 API 결과와 표시 문구를 보이도록 따로 내보낸다.
+            # 보고서 없이 종료된 사례에서도 공개 API 조회 결과를 제공한다.
             "public_api": public_api_section(values) if "api_status" in values else None,
             "state": {key: value for key, value in values.items() if key != "retrieval_rounds"},
         }
@@ -125,12 +121,12 @@ class CaseStore:
         if snapshot.interrupts:
             return WAITING_STATUS[snapshot.interrupts[0].value["kind"]]
         if snapshot.next or not snapshot.values:
-            # 끝나지 않았는데 이어서 실행할 스레드가 없다. 실행 중에 서버가 다시 시작되었다.
+            # 처리가 끝나기 전에 실행 스레드가 사라진 사례를 중단으로 기록한다.
             return "STOPPED"
         return snapshot.values.get("execution_status", "STOPPED")
 
     def _resume(self, case_id: str, interrupt_id: str, kind: str, reply: dict[str, Any]) -> None:
-        """지금의 대기와 같은 interrupt에 대한 요청만 받는다. 확인과 실행 예약을 한 잠금 안에서 한다."""
+        """현재 대기 식별자를 확인하고 같은 잠금 안에서 실행을 예약한다."""
         self._row(case_id)
         with self.running_lock:
             snapshot = self._snapshot(case_id)
@@ -146,7 +142,7 @@ class CaseStore:
         self._launch(case_id, Command(resume=reply))
 
     def _launch(self, case_id: str, graph_input: Any) -> None:
-        """running에 등록한 사례를 실행한다. 이전 실행의 오류는 지운다."""
+        """이전 오류를 초기화하고 사례 처리를 백그라운드에서 시작한다."""
         with self.db_lock, self.db:
             self.db.execute("UPDATE cases SET error = NULL WHERE case_id = ?", (case_id,))
         threading.Thread(target=self._run, args=(case_id, graph_input), daemon=True).start()
@@ -155,7 +151,7 @@ class CaseStore:
         try:
             self.graph.invoke(graph_input, self._config(case_id))
         except Exception as error:
-            # traceback은 서버 로그에만 남기고, 화면에는 예외 종류와 메시지만 보인다.
+            # 서버 로그에는 전체 예외 정보를 기록하고, 화면에는 예외 유형과 메시지를 전달한다.
             logger.exception("사례 %s 실행 실패", case_id)
             with self.db_lock, self.db:
                 self.db.execute(
@@ -185,5 +181,5 @@ class CaseStore:
 
 @cache
 def case_store() -> CaseStore:
-    """앱 시작 시(lifespan) 한 번 만든다. @cache는 첫 생성이 동시에 일어나는 것을 막지 못한다."""
+    """앱 시작 시 사례 저장소를 초기화해 최초 요청이 동시에 저장소를 만드는 상황을 방지한다."""
     return CaseStore(settings.case_db, settings.checkpoint_db)

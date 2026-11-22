@@ -1,4 +1,4 @@
-"""Mask recognizable personal identifiers before sending text to a model."""
+"""모델에 전송하기 전에 정해진 형식의 개인 식별 정보를 가린다."""
 
 import re
 

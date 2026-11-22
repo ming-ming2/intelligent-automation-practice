@@ -1,4 +1,4 @@
-"""Conditional Edge의 분기 함수. 반복 한도는 설계 문서 3.2의 기본값을 따른다."""
+"""LangGraph 분기 함수와 반복 한도. 조건과 종료 상태는 ARCHITECTURE 3절을 참조한다."""
 
 from typing import Literal
 
@@ -17,7 +17,7 @@ def route_urgency(state: SafeFindState) -> Literal["emergency", "normal"]:
 
 
 def route_after_emergency(state: SafeFindState) -> Literal["classify", "check_info"]:
-    """규칙으로 먼저 안내했으면 분류로, 분류 뒤에 안내했으면 정보 확인으로 간다."""
+    """분류 전 안내는 문의 분류로, 분류 후 안내는 필수 정보 확인으로 연결한다."""
     return "check_info" if "case_type" in state else "classify"
 
 

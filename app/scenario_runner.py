@@ -1,11 +1,8 @@
-"""tests/scenarios.json의 시나리오를 실제 Graph로 실행하고 실행 경로를 출력한다.
+"""tests/scenarios.json에 정의된 시나리오를 실행하고 결과를 저장한다.
 
-실행: python -m app.scenario_runner [TC-01 TC-02 ...]   (인자가 없으면 전체)
-
-추가 질문에는 시나리오의 answers를, 담당자 검토에는 reviews를 차례로 넣는다.
-준비된 검토 결정이 떨어지면 검토 대기 상태로 남긴다.
-stop_after가 있으면 그 Node까지만 실행한다. 검증 대상이 아닌 뒤쪽 Node에 LLM 호출을 쓰지 않기 위해서다.
-실행 결과는 사람이 보고서 내용을 확인할 수 있도록 results/에 저장한다.
+python -m app.scenario_runner [TC-01 TC-02 ...]로 실행한다. ID를 생략하면 전체를 실행한다.
+추가 질문에는 answers를, 담당자 검토에는 reviews를 순서대로 사용한다. 검토 결정이 없으면 검토 대기 상태로 둔다.
+stop_after를 설정하면 지정한 노드까지 실행한다. 결과는 results/에 저장한다.
 """
 
 import json
@@ -52,7 +49,7 @@ def run(scenario: dict[str, Any]) -> dict[str, Any]:
 
 
 def save(scenario: dict[str, Any], state: dict[str, Any]) -> Path:
-    """맨 앞에 안내마다 인용한 원문 조각을 붙여 두고, 그 뒤에 State 전체를 남긴다."""
+    """안내별 인용 발췌문과 사례 상태를 저장한다. 검색어 임베딩이 들어 있는 retrieval_rounds는 제외한다."""
     executed_at = datetime.now()
     record = {
         "scenario": scenario,
@@ -62,7 +59,7 @@ def save(scenario: dict[str, Any], state: dict[str, Any]) -> Path:
     }
     RESULTS_DIR.mkdir(exist_ok=True)
     path = RESULTS_DIR / f"{scenario['id']}_{executed_at:%Y%m%d-%H%M%S}.json"
-    # 다 쓴 뒤에 이름을 바꾼다. 쓰는 도중의 파일을 테스트 결과 API가 읽지 않게 한다.
+    # 임시 파일을 모두 쓴 뒤 이름을 바꿔, 결과 API가 미완성 파일을 읽지 않도록 한다.
     temporary = path.with_suffix(".json.tmp")
     temporary.write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
     temporary.replace(path)
@@ -93,7 +90,7 @@ def contains_in_order(path: list[str], expected: list[str]) -> bool:
 
 
 def expectation_met(scenario: dict[str, Any], state: dict[str, Any]) -> bool:
-    """실행 경로, 종료 상태, 공개 API 상태를 시나리오의 기대값과 비교한다. Console의 테스트 결과 화면도 쓴다."""
+    """핵심 노드 순서와 설정된 종료 상태, 공개 API 상태를 기대값과 비교한다."""
     path = [entry["node"] for entry in state["execution_trace"]]
     checks = [contains_in_order(path, scenario["expected_nodes"])]
     if expected := scenario.get("expected_status"):

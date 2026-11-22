@@ -16,10 +16,10 @@ const props = defineProps<{
 
 const docsById = computed(() => new Map(props.docs.map((doc) => [doc.chunk_id, doc])))
 
-/** 출처 표의 순번. 근거 칩의 [번호]와 같다. */
+/** 출처 표와 인용에 같은 번호를 사용한다. */
 const sourceNumbers = computed(() => new Map(props.report.sources.map((source, index) => [source.chunk_id, index + 1])))
 
-/** 펼친 인용. 「안내 번호:chunk_id」로 기억해 같은 발췌문을 여러 안내에서 따로 펼친다. */
+/** 같은 발췌문을 여러 안내에서 인용할 수 있어, 펼침 상태는 안내 번호와 발췌문 ID의 조합으로 관리한다. */
 const opened = ref(new Set<string>())
 
 function toggle(key: string) {
@@ -29,7 +29,7 @@ function toggle(key: string) {
   opened.value = next
 }
 
-/** 칩은 「[1] 업무처리 규칙 제10조」처럼 짧게 보이고, 문서 전체 제목과 원문은 펼친 인용에서 보인다. */
+/** 접힌 인용에는 출처 번호와 약칭을 표시한다. 펼치면 전체 문서명과 원문을 확인할 수 있다. */
 function citationLabel(chunkId: string, doc: RetrievedDoc | undefined): string {
   const name = doc ? citationName(doc) : chunkId
   const number = sourceNumbers.value.get(chunkId)

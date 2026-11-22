@@ -7,14 +7,14 @@ const props = defineProps<{ caseId: string; waiting: Waiting }>()
 const emit = defineEmits<{ submitted: [] }>()
 
 const text = ref('')
-/** 보낸 동작. 그 단추의 이름을 「제출 중」으로 바꿔 요청이 접수됐음을 보인다. */
+/** 제출 중인 동작을 기록해 해당 버튼에 진행 상태를 표시한다. */
 const pending = ref<string | null>(null)
 const sending = computed(() => pending.value !== null)
 const failure = ref('')
 
 /**
- * 보낸 뒤에는 단추를 다시 열지 않는다. 이 입력란은 사례를 다시 읽어 대기가 바뀌면
- * 사라지거나(실행 중) 새 대기(waiting.id가 다른 새 컴포넌트)로 바뀐다.
+ * 제출에 성공하면 사례 상태가 갱신될 때까지 버튼을 비활성화한다.
+ * 새 대기 상태에는 별도의 waiting.id를 사용한다.
  */
 async function send(name: string, action: () => Promise<unknown>) {
   pending.value = name

@@ -11,7 +11,7 @@ type Feature = {
   geometry: { type: 'Polygon'; coordinates: Polygon } | { type: 'MultiPolygon'; coordinates: Polygon[] }
 }
 
-// Label locations are fixed display positions, independent of the API's addresses.
+// 지도 막대는 시·도별 고정 좌표에 배치한다. 개별 응답의 주소를 좌표로 사용하지 않는다.
 const regions: Record<string, [string, number, number]> = {
   Seoul: ['서울특별시', 127.02, 37.57],
   Incheon: ['인천광역시', 126.64, 37.47],

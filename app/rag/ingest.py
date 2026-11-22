@@ -1,8 +1,7 @@
-"""공식 문서를 청킹·임베딩해 ChromaDB에 적재한다.
+"""공식 문서를 분할하고 임베딩해 ChromaDB에 적재한다.
 
-실행: python -m app.rag.ingest
-대상 문서와 메타데이터는 data/official_docs/sources.json에 적는다.
-실행할 때마다 컬렉션을 비우고 전체를 다시 적재한다.
+python -m app.rag.ingest로 실행한다. 대상 문서와 메타데이터는 data/official_docs/sources.json에 정의한다.
+적재할 때 기존 컬렉션을 초기화한 뒤 모든 문서를 다시 적재한다.
 """
 
 import json
@@ -19,10 +18,10 @@ from app.config import settings
 from app.rag.retriever import vector_store
 
 ARTICLE_HEADING = re.compile(r"^제\s*\d+\s*조(?:의\s*\d+)?\s*\([^)]*\)", re.MULTILINE)
-# 부칙은 과거 개정의 시행일·경과조치라 대응 근거가 아니고, 그 안의 「제N조」가 본문 조문으로 오인된다.
+# 부칙 속 조문 번호가 본문 조문으로 인식되지 않도록 법령 본문과 구분한다.
 ADDENDA_HEADING = re.compile(r"^부\s*칙\s*[<(]", re.MULTILINE)
 STATUTE_TYPES = {"law", "administrative_rule"}
-# 법령은 조문 경계에서 먼저 자르고, 조문이 chunk_size보다 길 때만 문단·줄 단위로 내려간다.
+# 조문 경계를 우선 사용하고, 길이 제한을 넘으면 문단과 줄 경계를 차례로 적용한다.
 SEPARATORS = [r"\n(?=제\s*\d+\s*조)", r"\n\n", r"\n", r" ", r""]
 
 
@@ -49,10 +48,9 @@ def without_addenda(text: str) -> str:
 
 
 def sections_in(text: str, start: int, end: int) -> str:
-    """조각에 걸친 조문 제목 전부. 조문 구조가 없는 문서면 빈 문자열.
+    """발췌문에 포함된 모든 조문 제목을 반환한다.
 
-    조각 앞에서 이어지는 조문의 제목도 넣는다. 짧은 조문 여러 개가 한 조각에 묶였을 때
-    첫 제목만 붙이면, 뒤 조문을 인용한 안내의 출처가 앞 조문으로 표시된다.
+    발췌문 시작 지점에서 이어지는 조문도 포함한다. 조문 구조가 없는 문서에는 빈 문자열을 반환한다.
     """
     headings = list(ARTICLE_HEADING.finditer(text))
     carried = [match.group(0) for match in headings if match.start() <= start][-1:]

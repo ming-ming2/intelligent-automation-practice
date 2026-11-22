@@ -3,7 +3,7 @@ import type { PublicApiSection } from '@/api'
 import { formatTime } from '@/format'
 import { API_STATUS_LABELS, API_TARGET_LABELS, CONDITION_LABELS, TARGET_CODE_LABELS } from '@/labels'
 
-/** 공개 API 조회 결과. 보고서와, 보고서 없이 끝난 사례 상세가 함께 쓴다(PRD 6.1·6.2의 표시 문구 포함). */
+/** 보고서와 사례 상세에서 공용으로 사용하는 공개 API 조회 결과. 출처와 표시 문구는 PRD 6절을 따른다. */
 defineProps<{ section: PublicApiSection }>()
 
 function conditionValue(key: string, value: string | string[]): string {
@@ -28,7 +28,7 @@ function conditionValue(key: string, value: string | string[]): string {
         <dd>{{ conditionValue(String(key), value) }}</dd>
       </template>
     </dl>
-    <!-- 결과 목록은 접어 두어 보고서의 대응 안내가 멀어지지 않게 한다. 필수 문구와 출처 표기는 접지 않는다. -->
+    <!-- 개별 조회 결과를 접어 두고, 조회 상태와 출처는 바로 표시한다. -->
     <details v-if="section.items?.length" class="items">
       <summary>조회 결과 {{ section.items.length }}건</summary>
       <div class="table-scroll">

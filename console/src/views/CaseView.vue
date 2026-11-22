@@ -26,7 +26,7 @@ const failure = ref('')
 const graph = ref<GraphStructure | null>(null)
 const graphFailure = ref('')
 
-/** 실행 중에는 2초마다 다시 읽는다. 조회에 실패해도 같은 간격으로 다시 시도한다. */
+/** 실행 중이거나 조회에 실패하면 2초 뒤 다시 조회한다. */
 const { refresh } = usePolling(async (isLatest) => {
   try {
     const loaded = await api.getCase(props.caseId)
@@ -72,7 +72,7 @@ const path = computed(() => {
 
 const current = computed(() => (finished.value ? null : (detail.value?.next[0] ?? null)))
 
-/** 현재 Node에 붙이는 꼬리표. 실패·중단된 사례의 Node를 「진행 중」으로 보이지 않는다. */
+/** 현재 노드에 사례 상태에 맞는 태그를 표시한다. */
 const currentTag = computed(() => {
   if (!detail.value) return null
   if (detail.value.waiting) return { label: '대기', tone: 'tone-warn' }
@@ -82,8 +82,8 @@ const currentTag = computed(() => {
 })
 
 /**
- * 결과가 나온 사례(검토 대기·종료)는 보고서와 검토 입력을 먼저, 실행 중이거나 실패·중단된 사례는
- * 실행 경로를 먼저 보인다.
+ * 검토 대기·종료 사례는 보고서를 먼저 표시한다.
+ * 실행 중이거나 오류·중단 상태인 사례는 실행 경로를 먼저 표시한다.
  */
 const RESULT_FIRST = new Set<CaseStatus>(['WAITING_REVIEW', ...TERMINAL_STATUSES])
 const resultFirst = computed(() => !!detail.value && RESULT_FIRST.has(detail.value.status))
@@ -97,7 +97,7 @@ const facts = computed(
 
 const docsById = computed(() => new Map((state.value?.retrieved_docs ?? []).map((doc) => [doc.chunk_id, doc])))
 
-/** 근거 판단의 칩 이름. 보고서의 근거 칩과 같은 형식이다. */
+/** 근거 판단과 보고서 인용에는 같은 문서 약칭을 사용한다. */
 function evidenceName(chunkId: string): string {
   const doc = docsById.value.get(chunkId)
   return doc ? citationName(doc) : chunkId
@@ -140,7 +140,7 @@ const relevantIds = computed(() => new Set(state.value?.evidence_assessment?.rel
         </div>
       </section>
 
-      <!-- 보고서가 바로 아래에 오고 긴급 안내를 담고 있으면 같은 안내를 두 번 보이지 않는다. -->
+      <!-- 보고서에 긴급 안내가 있고 보고서를 먼저 표시할 때는 요약 영역의 안내를 생략한다. -->
       <p v-if="state.emergency_notice && !(resultFirst && report?.emergency.provided)" class="notice notice-danger">
         {{ emergencyNotice(state.emergency_notice) }}
       </p>
@@ -203,7 +203,6 @@ const relevantIds = computed(() => new Set(state.value?.evidence_assessment?.rel
               <PublicApiResult :section="detail.public_api" />
             </div>
           </section>
-          <!-- 보고서를 다 읽은 자리에서 바로 결정하도록 검토 입력은 보고서 아래에 둔다. -->
           <CaseActions
             v-if="detail.waiting?.kind === 'review'"
             :key="detail.waiting.id"
@@ -283,7 +282,7 @@ const relevantIds = computed(() => new Set(state.value?.evidence_assessment?.rel
   gap: var(--gap);
 }
 
-/* 실행 기록은 실행 경로 그래프와 높이를 맞추고, 넘치는 기록은 안에서 스크롤한다. */
+/* 실행 기록 패널과 그래프의 높이를 맞추고, 긴 기록은 패널 안에서 스크롤한다. */
 .trace-panel {
   display: flex;
   flex-direction: column;

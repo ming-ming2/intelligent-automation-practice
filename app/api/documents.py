@@ -14,7 +14,7 @@ SOURCE_KEYS = ("document_id", "title", "source_type", "publisher", "source_url",
 
 @router.get("/documents")
 def documents() -> list[dict[str, Any]]:
-    """적재된 공식 문서와 조각. 조각은 ChromaDB에 저장된 그대로(부칙 제외, 조문 제목 포함)다."""
+    """적재된 공식 문서와 발췌문을 원문 출처 및 조문 제목과 함께 반환한다."""
     sources = json.loads((settings.official_docs_dir / "sources.json").read_text(encoding="utf-8"))
     stored = vector_store().get(include=["documents", "metadatas"])
     chunks: dict[str, list[dict[str, Any]]] = defaultdict(list)

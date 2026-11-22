@@ -1,4 +1,4 @@
-"""LangGraph State. 필드 구성은 설계 문서 6.2를 따른다."""
+"""LangGraph 사례 상태와 초기값. 필드 정의는 ARCHITECTURE 4절을 참조한다."""
 
 import operator
 from typing import Annotated, Any, Literal, NotRequired, TypedDict
@@ -35,8 +35,6 @@ class SafeFindState(TypedDict):
     review_status: ReviewStatus
     final_report: dict[str, Any] | None
 
-    # 설계 문서의 추가 권장 상태. retry_scope는 두지 않는다: 검증 실패는 재검색이 아니라
-    # 재작성(rewrite_count)으로 처리하므로 재검색의 원인은 근거 부족 하나뿐이다.
     case_id: NotRequired[str]
     api_status: NotRequired[ApiStatus]
     revision_count: NotRequired[int]
@@ -48,11 +46,11 @@ class SafeFindState(TypedDict):
     execution_status: NotRequired[ExecutionStatus]
     user_notice: NotRequired[str]
     execution_trace: Annotated[list[dict[str, Any]], operator.add]
-    # 재작성·재검토 때 최신 결과(validation_result, review_feedback)가 이전 결과를 덮으므로 따로 누적한다.
+    # 최신 결과 필드와 별도로 검증·검토 이력을 누적한다.
     validation_history: Annotated[list[dict[str, Any]], operator.add]
     review_history: Annotated[list[dict[str, Any]], operator.add]
 
-    # 구현에서 더한 상태
+    # 문의 처리 중에 갱신하는 상태
     case_summary: NotRequired[str]
     case_facts: NotRequired[dict[str, Any]]
     public_lookup: NotRequired[PublicLookup]
@@ -65,7 +63,7 @@ class SafeFindState(TypedDict):
 
 
 def initial_state(input_text: str, case_id: str) -> dict[str, Any]:
-    """case_type은 넣지 않는다. 분류가 끝났는지를 그 키의 유무로 판단한다."""
+    """새 사례의 상태를 초기화한다. case_type의 존재 여부로 분류 완료를 판단한다."""
     return {
         "case_id": case_id,
         "input_text": input_text,

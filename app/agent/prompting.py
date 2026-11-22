@@ -1,4 +1,4 @@
-"""여러 Node가 LLM에 함께 넘기는 문의·근거 서술."""
+"""LLM 입력에 사용하는 공용 문의 정보와 근거 형식."""
 
 from typing import Any
 
@@ -31,11 +31,7 @@ def case_brief(state: SafeFindState) -> str:
 
 
 def evidence_brief(docs: list[dict[str, Any]]) -> str:
-    """조각마다 [번호]를 붙인다.
-
-    LLM은 chunk_id 대신 이 번호로 인용하고, chunk_ids_for가 chunk_id로 되돌린다.
-    식별자를 모델에게 적게 하면 없는 값을 지어낸다.
-    """
+    """근거 발췌문에 인용 번호를 부여한다. chunk_ids_for는 번호를 발췌문 ID로 변환한다."""
     blocks = []
     for number, doc in enumerate(docs, start=1):
         heading = " · ".join(part for part in (doc["title"], doc["section"]) if part)
@@ -44,7 +40,7 @@ def evidence_brief(docs: list[dict[str, Any]]) -> str:
 
 
 def chunk_ids_for(refs: list[int], docs: list[dict[str, Any]]) -> list[str]:
-    """범위를 벗어난 번호는 버리지 않고 표시를 남겨, 근거 검증에서 걸리게 한다."""
+    """인용 번호를 발췌문 ID로 변환한다. 범위 밖 번호는 근거 검증에서 식별할 수 있도록 기록한다."""
     return [
         docs[ref - 1]["chunk_id"] if 1 <= ref <= len(docs) else f"없는 번호 {ref}"
         for ref in dict.fromkeys(refs)

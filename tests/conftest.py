@@ -1,4 +1,4 @@
-"""단위 테스트 공용 준비물. LLM은 호출하지 않고 미리 정한 응답을 돌려주는 가짜로 바꾼다."""
+"""단위 테스트 공용 픽스처. LLM 호출을 미리 지정한 응답으로 대체한다."""
 
 from typing import Any
 
@@ -24,7 +24,7 @@ FOUND_GUIDE_DOC = {
 
 
 class FakeLLM:
-    """schema별로 정해 둔 응답을 돌려주고, 받은 입력을 calls에 남긴다."""
+    """스키마별 응답을 반환하고 호출 인수를 calls에 기록한다."""
 
     def __init__(self) -> None:
         self.responses: dict[type, Any] = {}
@@ -44,7 +44,7 @@ def fake_llm(monkeypatch: pytest.MonkeyPatch) -> FakeLLM:
 
 @pytest.fixture
 def found_child_state() -> dict[str, Any]:
-    """근거 판단까지 끝나 초안 작성 직전인 발견 아동 사안."""
+    """발견 아동 사례에서 근거 판단을 완료한 뒤의 상태."""
     return initial_state("공원에서 혼자 울고 있는 어린아이를 발견했습니다.", "UT-FOUND-CHILD") | {
         "case_type": "FOUND_CHILD",
         "case_summary": "공원에서 보호자가 확인되지 않는 아이를 발견하였다.",

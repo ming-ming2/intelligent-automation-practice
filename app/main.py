@@ -1,8 +1,7 @@
-"""SafeFind Console 백엔드.
+"""SafeFind 웹 콘솔의 FastAPI 앱.
 
-실행: uvicorn app.main:app --host 127.0.0.1 --port 8000   (worker 하나, 인증 없음. ARCHITECTURE 12.1)
-/api 아래는 JSON API이고, 나머지 경로는 console/dist(PC에서 빌드한 화면)를 제공한다.
-dist는 서버 시작 시에만 확인하므로, dist를 배치한 뒤에는 서버를 다시 시작한다.
+/api에서 JSON API를 제공한다. 서버 시작 시 console/dist가 있으면 빌드된 웹 콘솔도 제공한다.
+실행 방법과 워커 설정은 README와 ARCHITECTURE 12절을 참조한다.
 """
 
 from contextlib import asynccontextmanager
@@ -18,19 +17,18 @@ from app.config import settings
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    case_store()  # 요청이 동시에 들어오기 전에 저장소를 하나만 만든다.
+    case_store()  # 요청을 받기 전에 사례 저장소를 초기화한다.
     yield
 
 
 class ConsoleFiles(StaticFiles):
-    """화면 주소(예: /cases/CASE-…)로 바로 들어와도 index.html을 돌려준다. 화면 이동은 브라우저가 맡는다.
+    """웹 콘솔의 화면 주소를 직접 열면 index.html을 반환한다.
 
-    /api 아래와 확장자가 있는 정적 파일의 404는 그대로 404로 둔다. 화면 대신 HTML을 받으면
-    호출한 쪽이 원인을 알기 어렵다.
+    존재하지 않는 API와 정적 파일 요청에는 404를 반환한다.
     """
 
     async def get_response(self, path: str, scope):
-        # StaticFiles normalizes URL paths with the platform's filesystem separator.
+        # StaticFiles가 운영체제의 경로 구분자로 바꾼 경로를 URL 형식으로 정규화한다.
         route = path.replace("\\", "/")
         if route.split("/", 1)[0] == "api":
             raise StarletteHTTPException(status_code=404)

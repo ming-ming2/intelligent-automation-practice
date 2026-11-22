@@ -1,4 +1,4 @@
-/** 화면에 보이는 이름. 코드 값은 백엔드와 같고, 사람이 읽는 이름만 여기서 바꾼다. */
+/** 백엔드 코드값에 대응하는 웹 콘솔 표시명. */
 
 import type { CaseStatus } from './api'
 import { articleNumbers } from './format'
@@ -24,7 +24,7 @@ export const NODE_LABELS: Record<string, string> = {
   hold_case: '보류 처리',
 }
 
-/** 조건부 Edge의 분기 값(routing.py가 돌려주는 값). */
+/** routing.py의 분기 값에 대응하는 처리 흐름 표시명. */
 export const ROUTE_LABELS: Record<string, string> = {
   emergency: '긴급',
   normal: '일반',
@@ -67,7 +67,7 @@ export const STATUS_TONES: Record<CaseStatus, string> = {
 
 export const TERMINAL_STATUSES = new Set<CaseStatus>(['COMPLETED', 'ON_HOLD', 'EMERGENCY_ONLY'])
 
-/** 근거 칩에 쓰는 문서 약칭. 없는 문서는 전체 제목으로 표시한다. */
+/** 근거에 표시할 문서 약칭. 약칭이 없으면 전체 제목을 사용한다. */
 export const DOCUMENT_SHORT_NAMES: Record<string, string> = {
   'LAW-MISSING-CHILD-ACT': '실종아동법',
   'RULE-MISSING-PERSON-AFFAIRS': '업무처리 규칙',
@@ -76,7 +76,7 @@ export const DOCUMENT_SHORT_NAMES: Record<string, string> = {
   'GUIDE-PRE-REGISTRATION': '사전등록 안내',
 }
 
-/** 근거 칩 이름. 「업무처리 규칙 제10조」처럼 문서 약칭과 조 번호만 보인다. */
+/** 근거 칩에는 문서 약칭과 조문 번호를 표시한다. */
 export function citationName(doc: { document_id: string; title: string; section: string }): string {
   return [DOCUMENT_SHORT_NAMES[doc.document_id] ?? doc.title, articleNumbers(doc.section)].filter(Boolean).join(' ')
 }

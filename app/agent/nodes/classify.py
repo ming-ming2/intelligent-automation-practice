@@ -6,8 +6,7 @@ from app.agent.state import SafeFindState
 from app.agent.trace import step
 from app.schemas.case import CaseAnalysis
 
-# 발견된 아동의 신원을 공개 실종 정보와 대조하지 않는다(PRD 3.3).
-# 프롬프트로 금지했을 때 LLM이 따르지 않아 규칙으로 강제한다(TC-01 첫 실행).
+# 발견 아동은 공개 실종정보와 신원을 대조하지 않도록 코드에서 조회 대상에서 제외한다(PRD 3.3).
 NO_PUBLIC_LOOKUP = {"FOUND_CHILD"}
 
 CLASSIFY_INSTRUCTIONS = """\

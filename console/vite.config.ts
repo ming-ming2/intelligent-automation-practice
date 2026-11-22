@@ -3,7 +3,7 @@ import { fileURLToPath, URL } from 'node:url'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig, loadEnv } from 'vite'
 
-// 개발 서버는 /api 요청을 백엔드로 넘긴다. 백엔드 주소가 기본값과 다르면 SAFEFIND_API로 지정한다.
+// 개발 서버는 /api 요청을 SAFEFIND_API에 지정한 백엔드로 전달한다.
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   return {

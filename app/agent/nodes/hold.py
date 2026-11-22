@@ -6,7 +6,7 @@ from app.agent.trace import step
 
 
 def hold_case(state: SafeFindState) -> dict[str, Any]:
-    """보고서를 확정하지 못한 경로의 종료. 종료 사유를 결과로 남긴다(설계 문서 3.2)."""
+    """보고서를 확정할 수 없는 사례를 종료하고 상태와 사유를 기록한다."""
     emergency_only = state.get("case_type") == "OTHER" and state["is_urgent"]
     reason = hold_reason(state)
     return {
@@ -18,7 +18,7 @@ def hold_case(state: SafeFindState) -> dict[str, Any]:
 
 
 def hold_reason(state: SafeFindState) -> str:
-    """위에서부터 처음 해당하는 사유. 순서가 곧 판정 규칙이다."""
+    """종료 사유를 우선순위에 따라 확인하고 처음 해당하는 사유를 반환한다."""
     if reason := state.get("hold_reason"):
         return reason
     if state.get("case_type") == "OTHER":

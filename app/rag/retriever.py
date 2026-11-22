@@ -78,7 +78,7 @@ def search(queries: list[str], top_k: int = settings.retrieval_top_k) -> tuple[l
 
 
 def merge(*groups: list[RetrievedDoc]) -> list[RetrievedDoc]:
-    """같은 조각이 여러 번 나오면 점수가 가장 높은 것만 남기고 점수순으로 정렬한다."""
+    """같은 발췌문은 점수가 가장 높은 결과만 유지하고, 전체 결과를 점수 내림차순으로 정렬한다."""
     best: dict[str, RetrievedDoc] = {}
     for doc in (doc for group in groups for doc in group):
         current = best.get(doc["chunk_id"])

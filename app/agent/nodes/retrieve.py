@@ -17,7 +17,7 @@ REFINE_INSTRUCTIONS = """\
 
 
 def retrieve_guidance(state: SafeFindState) -> dict[str, Any]:
-    """새로 찾은 조각에 이전 검색에서 근거로 인정된 조각을 더해 둔다."""
+    """새 검색 결과를 이전에 채택한 근거와 병합하고 검색 차수를 기록한다."""
     queries = list(dict.fromkeys(search_text(query) for query in state["search_queries"] if query.strip()))
     found, searches = retriever.search(queries)
     relevant_ids = set(state.get("evidence_assessment", {}).get("relevant_chunk_ids", []))
@@ -34,7 +34,7 @@ def retrieve_guidance(state: SafeFindState) -> dict[str, Any]:
 
 
 def refine_search(state: SafeFindState) -> dict[str, Any]:
-    """찾지 못한 필수 근거 항목만 겨냥해 검색어를 바꾼다."""
+    """근거를 확보하지 못한 항목에 대해 새 검색어를 만든다."""
     attempt = state["retry_count"] + 1
     missing = state["evidence_assessment"]["missing_topics"]
     previous = list(dict.fromkeys(

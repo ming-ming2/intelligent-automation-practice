@@ -95,7 +95,7 @@ function contentBlocks(chunk: OfficialDocument['chunks'][number], index: number)
   for (const [lineIndex, line] of lines.entries()) {
     if (!chunk.section && guideHeadings.includes(line)) {
       list = undefined
-      // A search chunk can end at a heading whose body appears in the following chunk.
+      // 본문이 다음 발췌문에 이어지는 소제목은 현재 발췌문에서 생략한다.
       const nextChunk = selected.value?.chunks[index + 1]
       if (lineIndex === lines.length - 1 && nextChunk?.content.split(/\r?\n/).some((part) => part.trim() === line)) {
         continue

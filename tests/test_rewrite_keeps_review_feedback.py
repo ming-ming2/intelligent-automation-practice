@@ -1,7 +1,4 @@
-"""재작성 시 담당자 수정 의견 유지(TEST_PLAN 실패 사례 3의 개선 1).
-
-수정 후 근거 검증에 실패해 재작성할 때, 담당자 의견을 넘기지 않으면 수정 요청이 되돌려진다.
-"""
+"""근거 검증 실패로 보고서를 재작성할 때 담당자 수정 의견도 전달하는지 검증한다(TEST_PLAN 실패 사례 3)."""
 
 from app.agent.nodes.report import rewrite_draft
 from app.schemas.case import DraftContent, GuidanceItem
