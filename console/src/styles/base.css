@@ -1,0 +1,303 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--ui-font-size);
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* ── 화면 ─────────────────────────────────────────────── */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding: var(--page-gutter-y) var(--page-gutter-x) 32px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* ── 판 ───────────────────────────────────────────────── */
+
+.panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px var(--panel-padding);
+  border-bottom: 1px solid var(--border-soft);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.panel-body {
+  padding: 12px var(--panel-padding);
+}
+
+.panel-state {
+  margin: 0;
+  padding: 12px var(--panel-padding) 14px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.panel-state.is-failed {
+  color: var(--tone-danger);
+}
+
+/* ── 단추 ─────────────────────────────────────────────── */
+
+.btn {
+  height: var(--ui-control-height);
+  padding: 0 14px;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--hover-soft);
+}
+
+.btn:disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.btn-fill {
+  background: var(--accent-fill);
+  border-color: #000000;
+  font-weight: 700;
+}
+
+.btn-fill:hover:not(:disabled) {
+  background: var(--accent-fill-hover);
+}
+
+/* ── 입력 ─────────────────────────────────────────────── */
+
+.field {
+  width: 100%;
+  padding: 8px 10px;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  line-height: 1.5;
+}
+
+.field:focus {
+  outline: 2px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  border-color: var(--accent);
+}
+
+textarea.field {
+  min-height: 96px;
+  resize: vertical;
+}
+
+/* ── 꼬리표 ───────────────────────────────────────────── */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  background: color-mix(in srgb, var(--tone-neutral) 12%, #ffffff);
+}
+
+.tag.tone-info {
+  color: var(--tone-info);
+  background: color-mix(in srgb, var(--tone-info) 12%, #ffffff);
+}
+
+.tag.tone-ok {
+  color: var(--tone-ok);
+  background: color-mix(in srgb, var(--tone-ok) 12%, #ffffff);
+}
+
+.tag.tone-warn {
+  color: var(--tone-warn);
+  background: color-mix(in srgb, var(--tone-warn) 14%, #ffffff);
+}
+
+.tag.tone-danger {
+  color: var(--tone-danger);
+  background: color-mix(in srgb, var(--tone-danger) 12%, #ffffff);
+}
+
+.tag.tone-accent {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--accent-fill) 45%, #ffffff);
+}
+
+/* ── 표 ───────────────────────────────────────────────── */
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  padding: 9px var(--panel-padding);
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.table td {
+  padding: 9px var(--panel-padding);
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.table tr.is-clickable {
+  cursor: pointer;
+}
+
+.table tr.is-clickable:hover td {
+  background: var(--hover-soft);
+}
+
+.table tr:last-child td {
+  border-bottom: 0;
+}
+
+.cell-muted {
+  color: var(--text-muted);
+}
+
+.cell-ellipsis {
+  max-width: 520px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* ── 알림 줄 ──────────────────────────────────────────── */
+
+.notice {
+  margin: 0;
+  padding: 10px var(--panel-padding);
+  border-radius: var(--radius);
+  border: 1px solid;
+  white-space: pre-wrap;
+}
+
+.notice-danger {
+  color: var(--tone-danger);
+  background: color-mix(in srgb, var(--tone-danger) 7%, #ffffff);
+  border-color: color-mix(in srgb, var(--tone-danger) 35%, #ffffff);
+}
+
+.notice-warn {
+  color: var(--tone-warn);
+  background: color-mix(in srgb, var(--tone-warn) 8%, #ffffff);
+  border-color: color-mix(in srgb, var(--tone-warn) 35%, #ffffff);
+}
+
+/* ── 이름·값 목록 ─────────────────────────────────────── */
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 16px;
+  margin: 0;
+}
+
+.facts dt {
+  color: var(--text-muted);
+}
+
+.facts dd {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+/* ── 작은 알약(근거 번호, Node 이름) ─────────────────── */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  margin: 2px 4px 2px 0;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--bg-card);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  cursor: default;
+}
+
+button.chip {
+  cursor: pointer;
+}
+
+.chip.is-on {
+  border-color: var(--accent);
+  background: var(--pick-soft);
+  color: var(--text-primary);
+}
+
+.chip.is-muted {
+  opacity: 0.55;
+}

@@ -1,0 +1,68 @@
+{
+  "scenario": {
+    "id": "TC-10",
+    "title": "긴급 상황에서 LLM보다 신고 안내가 먼저",
+    "input": "방금 학교 앞에서 아이가 낯선 사람 차에 끌려가는 걸 봤어요!",
+    "stop_after": "classify_case",
+    "expected_nodes": [
+      "check_urgency",
+      "show_emergency_guidance",
+      "classify_case"
+    ]
+  },
+  "executed_at": "2026-11-21T21:10:35",
+  "guidance_with_evidence": [],
+  "state": {
+    "input_text": "방금 학교 앞에서 아이가 낯선 사람 차에 끌려가는 걸 봤어요!",
+    "case_type": "SIGHTING_REPORT",
+    "is_urgent": true,
+    "missing_information": [],
+    "api_results": [],
+    "retrieved_docs": [],
+    "evidence_sufficient": false,
+    "retry_count": 0,
+    "draft_report": null,
+    "validation_result": {},
+    "review_status": "NOT_STARTED",
+    "final_report": null,
+    "case_id": "TC-10",
+    "revision_count": 0,
+    "search_queries": [
+      "실종아동 유괴 목격 신고 절차 학교 앞 낯선 사람 차",
+      "학교 앞 아이 끌려가다 목격 신고 방법 경찰 연락 실종신고",
+      "실종자를 목격했을 때 182 112 신고 제보",
+      "실종아동등 발견 수색 수사 경찰 조치"
+    ],
+    "execution_status": "STOPPED",
+    "user_notice": "즉시 112에 신고하십시오. 18세 미만 아동, 치매환자, 지적·자폐성·정신장애인의 실종은 경찰청 실종아동찾기센터(국번 없이 182)에서도 24시간 신고·상담을 받습니다. 이 안내는 분석 결과를 기다리지 않고 먼저 제공합니다.",
+    "execution_trace": [
+      {
+        "node": "check_urgency",
+        "summary": "긴급 신호 감지: 즉각적 위험",
+        "at": "2026-11-21T21:10:29"
+      },
+      {
+        "node": "show_emergency_guidance",
+        "summary": "공식 신고 채널 안내 제공(규칙 기반 긴급 신호)",
+        "at": "2026-11-21T21:10:29"
+      },
+      {
+        "node": "classify_case",
+        "summary": "SIGHTING_REPORT로 분류, 공개 API 조회: SEARCH",
+        "at": "2026-11-21T21:10:35"
+      }
+    ],
+    "case_summary": "방금 학교 앞에서 아이가 낯선 사람 차에 끌려가는 것을 목격했음.",
+    "case_facts": {
+      "subject": "아이",
+      "seen_at": "방금",
+      "seen_place": "학교 앞",
+      "appearance": null,
+      "current_state": "낯선 사람의 차에 끌려가는 모습을 목격함"
+    },
+    "public_lookup": "SEARCH",
+    "emergency_notice": "즉시 112에 신고하십시오. 18세 미만 아동, 치매환자, 지적·자폐성·정신장애인의 실종은 경찰청 실종아동찾기센터(국번 없이 182)에서도 24시간 신고·상담을 받습니다. 이 안내는 분석 결과를 기다리지 않고 먼저 제공합니다.",
+    "clarification_count": 0,
+    "rewrite_count": 0
+  }
+}

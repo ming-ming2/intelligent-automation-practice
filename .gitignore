@@ -1,21 +1,11 @@
-# Local credentials and virtual environment
 .env
-.env.*
-!.env.example
 .venv/
-
-# Python and tooling caches
-__pycache__/
-*.py[cod]
+.venv-backup-*/
 .pytest_cache/
-.cache/
-
-# Collected data (share selected samples separately)
-data/*.db
-data/*.db-*
-data/*.sqlite*
-data/raw/
-
-# Local OS files
-.DS_Store
-Thumbs.db
+__pycache__/
+data/chroma/
+data/checkpoints.sqlite
+data/cases.sqlite
+data/*.sqlite-*
+console/node_modules/
+console/dist/

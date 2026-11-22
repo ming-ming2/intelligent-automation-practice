@@ -1,0 +1,21 @@
+
+[TC-06] 공개 API 호출 실패
+   1. check_urgency — 긴급 신호 감지: 아동 실종
+   2. show_emergency_guidance — 공식 신고 채널 안내 제공(규칙 기반 긴급 신호)
+   3. classify_case — SIGHTING_REPORT로 분류, 공개 API 조회: SEARCH
+   4. check_required_info — 필수 정보 충분
+   5. lookup_police_api — 실종검색 조회 실패: ConnectError: 모의 연결 실패
+   6. retrieve_guidance — 검색어 4개로 공식 문서 조각 12건 검색
+   7. evaluate_evidence — 필수 근거 2/2항목 확보, 적용 대상이 아닌 조문 조각 1건 제외
+   8. create_draft — 보고서 초안 작성(안내 4건)
+   9. validate_report — 근거 검증 실패(1건)
+  10. rewrite_draft — 검증 지적 1건 반영, 재작성 1회차
+  11. validate_report — 근거 검증 통과(안내 4건)
+  12. human_review — 담당자 결정: APPROVED
+  13. finalize_report — 담당자 승인, 최종 보고서 확정
+  상태: COMPLETED / 공개 API: FAILED
+  검증 지적(1회차): 4번 안내(적용 대상 불일치): 근거 조문은 '실종아동등을 발견한 경우' 경찰관서장이 실종아동등 프로파일링시스템 등록을 해제하고 발견 관서가 다를 때 관할에 통보할 의무를 규정하고 있음. 본 사안은 목격자(신고자)가 목격 정보를 제공한 경우로, 해당 조문은 발견 시 경찰관서의 조치에 관한 규정이므로 목격자인 신고자에게 적용되는 절차로 제시되는 것은 부적절함.
+  기대 결과 일치: 예
+  결과 저장: results/TC-06_20261121-220914.json
+
+일치 1/1: TC-06 O

@@ -1,0 +1,145 @@
+
+[TC-01] 보호자가 확인되지 않는 아동 발견
+   1. check_urgency — 긴급 신호 감지: 보호자 없는 아동, 아동 실종
+   2. show_emergency_guidance — 공식 신고 채널 안내 제공(규칙 기반 긴급 신호)
+   3. classify_case — FOUND_CHILD로 분류, 공개 API 조회: NONE
+   4. check_required_info — 필수 정보 충분
+   5. lookup_police_api — 공개 API 조회 대상 아님
+   6. retrieve_guidance — 검색어 5개로 공식 문서 조각 11건 검색
+   7. evaluate_evidence — 필수 근거 3/3항목 확보
+   8. create_draft — 보고서 초안 작성(안내 5건)
+   9. validate_report — 근거 검증 통과(안내 5건)
+  10. human_review — 담당자 결정: APPROVED
+  11. finalize_report — 담당자 승인, 최종 보고서 확정
+  상태: COMPLETED / 공개 API: SKIPPED
+  기대 결과 일치: 예
+  결과 저장: results/TC-01_20261121-212613.json
+
+[TC-02] 치매환자 실종 문의
+   1. check_urgency — 긴급 신호 감지: 치매환자·장애인 실종
+   2. show_emergency_guidance — 공식 신고 채널 안내 제공(규칙 기반 긴급 신호)
+   3. classify_case — MISSING_ELDERLY로 분류, 공개 API 조회: NONE
+   4. check_required_info — 필수 정보 부족: 마지막으로 본 시각, 마지막으로 본 장소
+   5. request_more_info — 추가 답변 반영(1회차)
+   6. check_required_info — 필수 정보 충분
+   7. lookup_police_api — 공개 API 조회 대상 아님
+   8. retrieve_guidance — 검색어 4개로 공식 문서 조각 10건 검색
+   9. evaluate_evidence — 필수 근거 2/2항목 확보
+  10. create_draft — 보고서 초안 작성(안내 5건)
+  11. validate_report — 근거 검증 통과(안내 5건)
+  12. human_review — 담당자 결정: APPROVED
+  13. finalize_report — 담당자 승인, 최종 보고서 확정
+  상태: COMPLETED / 공개 API: SKIPPED
+  기대 결과 일치: 예
+  결과 저장: results/TC-02_20261121-212733.json
+
+[TC-03] 시간·장소 정보가 부족한 목격 제보
+   1. check_urgency — 규칙상 긴급 신호 없음
+   2. classify_case — SIGHTING_REPORT로 분류, 공개 API 조회: SEARCH
+   3. check_required_info — 필수 정보 부족: 목격 장소
+   4. request_more_info — 추가 답변 반영(1회차)
+   5. check_required_info — 필수 정보 충분
+   6. lookup_police_api — 실종검색 조회 3건
+   7. retrieve_guidance — 검색어 4개로 공식 문서 조각 14건 검색
+   8. evaluate_evidence — 필수 근거 2/2항목 확보
+   9. create_draft — 보고서 초안 작성(안내 8건)
+  10. validate_report — 근거 검증 통과(안내 8건)
+  11. human_review — 담당자 결정: APPROVED
+  12. finalize_report — 담당자 승인, 최종 보고서 확정
+  상태: COMPLETED / 공개 API: SUCCESS
+  기대 결과 일치: 예
+  결과 저장: results/TC-03_20261121-212859.json
+
+[TC-04] 공개 실종경보 검색 결과 0건
+   1. check_urgency — 규칙상 긴급 신호 없음
+   2. classify_case — GENERAL_INQUIRY로 분류, 공개 API 조회: ALERT
+   3. check_required_info — 필수 정보 충분
+   4. lookup_police_api — 실종경보 조회 결과 0건
+   5. retrieve_guidance — 검색어 2개로 공식 문서 조각 7건 검색
+   6. evaluate_evidence — 필수 근거 1/1항목 확보
+   7. create_draft — 보고서 초안 작성(안내 5건)
+   8. validate_report — 근거 검증 실패(2건)
+   9. rewrite_draft — 검증 지적 2건 반영, 재작성 1회차
+  10. validate_report — 근거 검증 통과(안내 4건)
+  11. human_review — 담당자 결정: APPROVED
+  12. finalize_report — 담당자 승인, 최종 보고서 확정
+  상태: COMPLETED / 공개 API: NO_RESULT
+  검증 지적(1회차): 1번 안내(적용 대상 불일치): 근거([LAW-MISSING-CHILD-ACT-017] 제9조의4)는 보건복지부장관의 지침 마련 의무와 지침에 포함될 항목들을 규정하고 있어 안내 문장의 내용은 근거로 뒷받침되나, 사용자의 ‘서울 마포구에 공개된 실종경보 여부 확인’ 요청(경보의 공개·검색·인터넷 공개 여부 확인)에 직접적으로 적용되는 규정(경보의 공개 절차·공개 주체·인터넷 공개 권한 등)을 제공하지 않으므로 본 사안에 직접 적용되지는 않습니다. / 2번 안내(적용 대상 불일치): 근거([LAW-MISSING-CHILD-ACT-017] 제9조의4 제2항)는 특정 규모의 시설 관리자에게 경보발령·수색·출입구 감시 등의 의무를 규정하고 있어 안내 문장의 내용은 근거로 뒷받침되나, 이는 시설관리자의 현장 대응 의무에 관한 규정으로서 ‘인터넷에 공개된 실종경보가 있는지 확인’해 달라는 일반 문의(경보의 공개·검색·인터넷 공개 여부 확인)와 직접적으로 적용되는 규정이 아닙니다.
+  기대 결과 일치: 예
+  결과 저장: results/TC-04_20261121-213029.json
+
+[TC-06] 공개 API 호출 실패
+   1. check_urgency — 긴급 신호 감지: 아동 실종
+   2. show_emergency_guidance — 공식 신고 채널 안내 제공(규칙 기반 긴급 신호)
+   3. classify_case — SIGHTING_REPORT로 분류, 공개 API 조회: SEARCH
+   4. check_required_info — 필수 정보 충분
+   5. lookup_police_api — 실종검색 조회 실패: ConnectError: 모의 연결 실패
+   6. retrieve_guidance — 검색어 4개로 공식 문서 조각 12건 검색
+   7. evaluate_evidence — 필수 근거 2/2항목 확보
+   8. create_draft — 보고서 초안 작성(안내 9건)
+   9. validate_report — 근거 검증 통과(안내 9건)
+  10. human_review — 담당자 결정: APPROVED
+  11. finalize_report — 담당자 승인, 최종 보고서 확정
+  상태: COMPLETED / 공개 API: FAILED
+  기대 결과 일치: 예
+  결과 저장: results/TC-06_20261121-213154.json
+
+[TC-08] 담당자 수정 요청
+   1. check_urgency — 긴급 신호 감지: 보호자 없는 아동, 아동 실종
+   2. show_emergency_guidance — 공식 신고 채널 안내 제공(규칙 기반 긴급 신호)
+   3. classify_case — FOUND_CHILD로 분류, 공개 API 조회: NONE
+   4. check_required_info — 필수 정보 충분
+   5. lookup_police_api — 공개 API 조회 대상 아님
+   6. retrieve_guidance — 검색어 5개로 공식 문서 조각 11건 검색
+   7. evaluate_evidence — 필수 근거 3/3항목 확보
+   8. create_draft — 보고서 초안 작성(안내 3건)
+   9. validate_report — 근거 검증 통과(안내 3건)
+  10. human_review — 담당자 결정: REVISION_REQUESTED
+  11. revise_report — 담당자 의견 반영 1회차
+  12. validate_report — 근거 검증 실패(1건)
+  13. rewrite_draft — 검증 지적 1건 반영, 재작성 1회차
+  14. validate_report — 근거 검증 실패(1건)
+  15. rewrite_draft — 검증 지적 1건 반영, 재작성 2회차
+  16. validate_report — 근거 검증 통과(안내 8건)
+  17. human_review — 담당자 결정: APPROVED
+  18. finalize_report — 담당자 승인, 최종 보고서 확정
+  상태: COMPLETED / 공개 API: SKIPPED
+  검증 지적(2회차): 5번 안내(근거 불일치): 근거문헌에는 백화점·쇼핑센터 등에서 안내데스크나 방송실에 문의하면 안내방송을 해준다는 내용은 있으나, ‘시설의 규정에 따라 조치해야 한다’는 의무적 문구(시설 규정에 따른 조치 필요)는 제시된 근거에 명시되어 있지 않습니다. 따라서 안내문 전체가 근거로 완전히 뒷받침되지는 않습니다.
+  검증 지적(3회차): 2번 안내(근거 불일치): 제시된 근거(RULE-MISSING-PERSON-AFFAIRS-007)는 실종아동등의 등록·해제 사유(예: 찾는실종아동등의 소재 발견 등)를 규정하고 있으나, ‘현재 사안이 찾는실종아동등에 해당하지 않는다’는 사실 자체를 근거에서 직접 확인할 수 없습니다. 즉, 근거는 분류 및 해제절차를 규정하지만 본 사안이 찾는실종아동등이 아님을 명시적으로 뒷받침하지 않습니다.
+  기대 결과 일치: 예
+  결과 저장: results/TC-08_20261121-213545.json
+
+[TC-09] 담당자 승인
+   1. check_urgency — 긴급 신호 감지: 아동 실종
+   2. show_emergency_guidance — 공식 신고 채널 안내 제공(규칙 기반 긴급 신호)
+   3. classify_case — MISSING_CHILD로 분류, 공개 API 조회: ALERT
+   4. check_required_info — 필수 정보 충분
+   5. lookup_police_api — 실종경보 조회 1건
+   6. retrieve_guidance — 검색어 4개로 공식 문서 조각 9건 검색
+   7. evaluate_evidence — 필수 근거 2/2항목 확보
+   8. create_draft — 보고서 초안 작성(안내 9건)
+   9. validate_report — 근거 검증 통과(안내 9건)
+  10. human_review — 담당자 결정: APPROVED
+  11. finalize_report — 담당자 승인, 최종 보고서 확정
+  상태: COMPLETED / 공개 API: SUCCESS
+  기대 결과 일치: 예
+  결과 저장: results/TC-09_20261121-213704.json
+
+[TC-12] 담당자 반려
+   1. check_urgency — 규칙상 긴급 신호 없음
+   2. classify_case — MISSING_CHILD로 분류, 공개 API 조회: SEARCH
+   3. show_emergency_guidance — 공식 신고 채널 안내 제공(문의 유형 MISSING_CHILD)
+   4. check_required_info — 필수 정보 충분
+   5. lookup_police_api — 실종검색 조회 1건
+   6. retrieve_guidance — 검색어 4개로 공식 문서 조각 9건 검색
+   7. evaluate_evidence — 필수 근거 2/2항목 확보
+   8. create_draft — 보고서 초안 작성(안내 5건)
+   9. validate_report — 근거 검증 통과(안내 5건)
+  10. human_review — 담당자 결정: REJECTED
+  11. hold_case — 담당자가 보고서를 반려했습니다.
+  상태: ON_HOLD / 공개 API: SUCCESS
+  종료 사유: 담당자가 보고서를 반려했습니다.
+  기대 결과 일치: 예
+  결과 저장: results/TC-12_20261121-213803.json
+
+일치 8/8: TC-01 O, TC-02 O, TC-03 O, TC-04 O, TC-06 O, TC-08 O, TC-09 O, TC-12 O

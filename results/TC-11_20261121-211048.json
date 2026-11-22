@@ -1,0 +1,84 @@
+{
+  "scenario": {
+    "id": "TC-11",
+    "title": "추가 질문에 답변 없음",
+    "input": "어제 실종된 사람과 비슷한 사람을 본 것 같아요.",
+    "answers": [
+      ""
+    ],
+    "expected_nodes": [
+      "check_required_info",
+      "request_more_info",
+      "hold_case"
+    ],
+    "expected_status": "ON_HOLD"
+  },
+  "executed_at": "2026-11-21T21:10:48",
+  "guidance_with_evidence": [],
+  "state": {
+    "input_text": "어제 실종된 사람과 비슷한 사람을 본 것 같아요.",
+    "case_type": "SIGHTING_REPORT",
+    "is_urgent": false,
+    "missing_information": [
+      "목격 시각",
+      "목격 장소"
+    ],
+    "api_results": [],
+    "retrieved_docs": [],
+    "evidence_sufficient": false,
+    "retry_count": 0,
+    "draft_report": null,
+    "validation_result": {},
+    "review_status": "NOT_STARTED",
+    "final_report": null,
+    "case_id": "TC-11",
+    "revision_count": 0,
+    "search_queries": [
+      "실종자 목격 제보 절차 및 연락처(목격 신고 방법, 공개실종자 검색)",
+      "어제 실종된 사람 비슷한 사람 목격했을 때 신고 방법(실종아동등·보호자 신고 절차 포함)",
+      "실종자를 목격했을 때 182 112 신고 제보",
+      "실종아동등 발견 수색 수사 경찰 조치"
+    ],
+    "execution_status": "ON_HOLD",
+    "user_notice": "추가 질문에 대한 답변이 없습니다.",
+    "execution_trace": [
+      {
+        "node": "check_urgency",
+        "summary": "규칙상 긴급 신호 없음",
+        "at": "2026-11-21T21:10:35"
+      },
+      {
+        "node": "classify_case",
+        "summary": "SIGHTING_REPORT로 분류, 공개 API 조회: SEARCH",
+        "at": "2026-11-21T21:10:48"
+      },
+      {
+        "node": "check_required_info",
+        "summary": "필수 정보 부족: 목격 시각, 목격 장소",
+        "at": "2026-11-21T21:10:48"
+      },
+      {
+        "node": "request_more_info",
+        "summary": "추가 질문에 답변 없음",
+        "at": "2026-11-21T21:10:48"
+      },
+      {
+        "node": "hold_case",
+        "summary": "추가 질문에 대한 답변이 없습니다.",
+        "at": "2026-11-21T21:10:48"
+      }
+    ],
+    "case_summary": "어제 실종된 사람과 비슷한 사람을 본 것 같다고 알림.",
+    "case_facts": {
+      "subject": null,
+      "seen_at": null,
+      "seen_place": null,
+      "appearance": null,
+      "current_state": "실종된 사람과 비슷한 사람을 목격함(확실하지 않음)"
+    },
+    "public_lookup": "SEARCH",
+    "clarification_count": 0,
+    "rewrite_count": 0,
+    "hold_reason": "추가 질문에 대한 답변이 없습니다."
+  }
+}

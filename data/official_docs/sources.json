@@ -1,0 +1,52 @@
+[
+  {
+    "document_id": "LAW-MISSING-CHILD-ACT",
+    "title": "실종아동등의 보호 및 지원에 관한 법률",
+    "source_type": "law",
+    "publisher": "법제처 국가법령정보센터",
+    "source_url": "https://www.law.go.kr/LSW/lsInfoP.do?lsId=009942",
+    "version": "시행 2026. 5. 12. / 법률 제21108호, 2025. 11. 11., 타법개정",
+    "retrieved_at": "2026-11-21",
+    "file": "missing_child_act.txt"
+  },
+  {
+    "document_id": "RULE-MISSING-PERSON-AFFAIRS",
+    "title": "실종아동등 및 가출인 업무처리 규칙",
+    "source_type": "administrative_rule",
+    "publisher": "경찰청",
+    "source_url": "https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000246722",
+    "version": "시행 2024. 9. 27. / 경찰청예규 제631호, 2024. 7. 1., 일부개정",
+    "retrieved_at": "2026-11-21",
+    "file": "missing_person_affairs_rule.txt"
+  },
+  {
+    "document_id": "GUIDE-MISSING-RESPONSE",
+    "title": "안전Dream 실종예방 및 발견 시 대처법",
+    "source_type": "official_guidance",
+    "publisher": "경찰청 안전Dream",
+    "source_url": "https://www.safe182.go.kr/cont/homeLogContents.do?contentsNm=182_miss_main",
+    "version": "",
+    "retrieved_at": "2026-11-21",
+    "file": "safe182_missing_response.txt"
+  },
+  {
+    "document_id": "GUIDE-CHILD-SAFETY-HOUSE",
+    "title": "아동안전지킴이집 활동 안내",
+    "source_type": "official_guidance",
+    "publisher": "경찰청 안전Dream",
+    "source_url": "https://www.safe182.go.kr/cont/homeLogContents.do?contentsNm=182_keeper_act_tab1",
+    "version": "",
+    "retrieved_at": "2026-11-21",
+    "file": "safe182_child_safety_house.txt"
+  },
+  {
+    "document_id": "GUIDE-PRE-REGISTRATION",
+    "title": "실종예방 사전등록 안내",
+    "source_type": "official_guidance",
+    "publisher": "경찰청 안전Dream",
+    "source_url": "https://www.safe182.go.kr/cont/homeLogContents.do?contentsNm=report_info_dicary",
+    "version": "",
+    "retrieved_at": "2026-11-21",
+    "file": "safe182_pre_registration.txt"
+  }
+]
