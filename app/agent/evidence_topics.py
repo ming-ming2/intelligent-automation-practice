@@ -26,6 +26,10 @@ EVIDENCE_TOPICS: dict[str, tuple[EvidenceTopic, ...]] = {
         EvidenceTopic("신고 채널", "치매환자가 실종되었을 때 182 112 신고"),
         EvidenceTopic("경찰의 실종 신고 처리 절차", "치매환자 실종아동등 신고 접수 초동조치 수색"),
     ),
+    "MISSING_ADULT": (
+        EvidenceTopic("가출인 신고 접수 절차", "가출인 신고 접수 관할 관계없이 제15조"),
+        EvidenceTopic("경찰의 가출인 발견·수색 절차", "가출인 신고에 대한 조치 제16조 현장 탐문 수색"),
+    ),
     "SIGHTING_REPORT": (
         EvidenceTopic("제보 채널", "실종자를 목격했을 때 182 112 신고 제보"),
         EvidenceTopic("경찰의 실종자 발견·수색 절차", "실종아동등 발견 수색 수사 경찰 조치"),

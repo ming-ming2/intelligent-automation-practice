@@ -99,5 +99,15 @@
     "input": "여든이 넘으신 할머니가 아침에 산책을 나가신 뒤 아직 들어오지 않으셨어요.",
     "stop_after": "check_required_info",
     "expected_nodes": ["check_urgency", "classify_case", "show_emergency_guidance", "check_required_info"]
+  },
+  {
+    "id": "TC-14",
+    "title": "성인 가출·실종 문의와 보고서 승인",
+    "input": "집나간 영식이형좀 찾아주세요",
+    "answers": ["오늘 오후 3시쯤 인천 집 앞에서 마지막으로 봤어요."],
+    "reviews": [{"status": "APPROVED", "feedback": ""}],
+    "expected_nodes": ["classify_case", "show_emergency_guidance", "check_required_info", "request_more_info", "check_required_info", "lookup_police_api", "retrieve_guidance", "evaluate_evidence", "create_draft", "validate_report", "human_review", "finalize_report"],
+    "expected_status": "COMPLETED",
+    "expected_api_status": "SKIPPED"
   }
 ]

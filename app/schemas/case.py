@@ -11,6 +11,7 @@ CaseType = Literal[
     "FOUND_CHILD",
     "MISSING_CHILD",
     "MISSING_ELDERLY",
+    "MISSING_ADULT",
     "SIGHTING_REPORT",
     "GENERAL_INQUIRY",
     "OTHER",

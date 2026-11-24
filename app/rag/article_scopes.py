@@ -10,7 +10,7 @@ from typing import Any
 ARTICLE_NUMBER = re.compile(r"제\s*\d+\s*조(?:의\s*\d+)?")
 
 MISSING_REPORT_TYPES = frozenset({"MISSING_CHILD", "MISSING_ELDERLY", "GENERAL_INQUIRY"})
-NON_CHILD_TYPES = frozenset({"MISSING_ELDERLY", "SIGHTING_REPORT", "GENERAL_INQUIRY"})
+NON_CHILD_TYPES = frozenset({"MISSING_ELDERLY", "MISSING_ADULT", "SIGHTING_REPORT", "GENERAL_INQUIRY"})
 
 ARTICLE_SCOPES: dict[tuple[str, str], frozenset[str]] = {
     # 보호자가 신고한 찾는실종아동등 사건에 출동한 경찰관의 절차다.

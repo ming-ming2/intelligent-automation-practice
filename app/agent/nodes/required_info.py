@@ -28,6 +28,7 @@ REQUIRED_FACTS: dict[str, tuple[RequiredFact, ...]] = {
     "FOUND_CHILD": (RequiredFact("seen_place", "발견 장소", "아이를 발견한 장소는 어디입니까?"),),
     "MISSING_CHILD": LAST_SEEN,
     "MISSING_ELDERLY": LAST_SEEN,
+    "MISSING_ADULT": LAST_SEEN,
     "SIGHTING_REPORT": (
         RequiredFact("seen_at", "목격 시각", "목격한 시각은 언제입니까?"),
         RequiredFact("seen_place", "목격 장소", "목격한 장소는 어디입니까?"),

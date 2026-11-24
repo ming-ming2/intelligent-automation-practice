@@ -163,7 +163,7 @@ flowchart TD
 | | | `REVISION_REQUESTED`, `revision_count < 2` | revise_report |
 | | | `REJECTED` 또는 수정 한도 초과 | hold_case |
 
-긴급 안내 대상 유형은 `FOUND_CHILD`, `MISSING_CHILD`, `MISSING_ELDERLY`이다.
+긴급 안내 대상 유형은 `FOUND_CHILD`, `MISSING_CHILD`, `MISSING_ELDERLY`, `MISSING_ADULT`이다.
 
 ### 3.3 반복 한도와 종료 상태
 
@@ -194,7 +194,7 @@ Graph는 답변이나 담당자 검토를 기다릴 때 `interrupt`로 실행을
 4. **분류·정보 확인·근거 평가의 판단 기준을 구체화한다.**
    - 유형별 필수 정보(5.1절)를 정의한다.
    - 유형별 필수 근거 항목(5.2절): 각 항목의 충족 여부를 기준으로 근거 충분성을 판단한다. 초기 실행에서는 평가 범위를 제한하지 않아 LLM이 수집 문서의 범위를 벗어난 근거까지 요구하고 재검색 한도에 도달했다(TC-01 첫 실행).
-   - 공개 API 조회 대상은 분류 단계에서 LLM이 선택하되, `FOUND_CHILD`는 코드의 규칙으로 조회 대상에서 제외한다. 초기 실행에서는 프롬프트의 조회 금지 지시가 준수되지 않았다(TC-01 첫 실행).
+   - 공개 API 조회 대상은 분류 단계에서 LLM이 선택하되, `FOUND_CHILD`와 `MISSING_ADULT`는 코드의 규칙으로 조회 대상에서 제외한다. 발견 아동의 신원 대조를 방지하고, 일반 성인은 API 명세의 요청 대상 범위에 없어 공식 지침 검색으로 안내한다. 초기 실행에서는 발견 아동의 조회 금지 지시가 준수되지 않았다(TC-01 첫 실행).
    - 조문별 적용 대상 유형(5.4절)을 정의하고, 적용 대상이 아닌 조문은 근거 판단 전에 규칙으로 제외한다. 지시문에 혼동 사례를 명시한 이후에도 같은 조문이 잘못 적용되었다(TEST_PLAN 실패 사례 4).
    - 유형별 법적 구분과 신고자 역할(5.3절)을 정의하고 모든 LLM 입력에 포함한다. 근거 판단, 초안 작성, 근거 검증은 이 구분에 적용되는 근거만 사용하도록 판단한다. 1차 전체 실행에서 적용 대상이 다른 조문을 대응 안내로 제시한 사례가 14건 확인되었다(TEST_PLAN 실패 사례 2).
 5. **근거 검증 실패 시 초안을 재작성한다.** 현재 구현은 근거 충분성 평가 이후에 발견된 인용 및 서술 오류를 초안 재작성으로 처리한다. 기준 설계 문서 3.2절에 따라 근거 부족에 따른 재검색과 검증 실패에 따른 재작성의 횟수를 별도로 관리한다. 재검색 사유는 근거 부족으로 한정하므로 `retry_scope` 필드는 사용하지 않는다.
@@ -248,7 +248,7 @@ State는 `app/agent/state.py`의 `SafeFindState`로 정의한다. 기준 설계 
 |---|---|---|---|
 | check_urgency | urgency.py | 규칙 4종(보호자 없는 아동, 아동 실종, 치매환자·장애인 실종, 즉각적 위험)으로 긴급 신호 감지 | 아니오 |
 | show_emergency_guidance | urgency.py | 112·182 공식 신고 채널 안내 | 아니오 |
-| classify_case | classify.py | 유형 분류, 정보 추출, 공개 API 조회 대상 선택(`FOUND_CHILD`는 규칙으로 제외), 검색어 생성 | 예 |
+| classify_case | classify.py | 유형 분류, 정보 추출, 공개 API 조회 대상 선택(`FOUND_CHILD`, `MISSING_ADULT`는 규칙으로 제외), 검색어 생성 | 예 |
 | check_required_info | required_info.py | 유형별 필수 정보 확인 | 아니오 |
 | request_more_info | required_info.py | 추가 질문 후 실행 중단, 답변에서 정보 재추출 | 예(답변 수신 시) |
 | lookup_police_api | police_lookup.py | 필요할 때만 공개 API 조회 | 아니오 |
@@ -268,7 +268,7 @@ State는 `app/agent/state.py`의 `SafeFindState`로 정의한다. 기준 설계 
 | 유형 | 필수 정보 |
 |---|---|
 | `FOUND_CHILD` | 발견 장소 |
-| `MISSING_CHILD`, `MISSING_ELDERLY` | 마지막으로 본 시각, 마지막으로 본 장소 |
+| `MISSING_CHILD`, `MISSING_ELDERLY`, `MISSING_ADULT` | 마지막으로 본 시각, 마지막으로 본 장소 |
 | `SIGHTING_REPORT` | 목격 시각, 목격 장소 |
 | `GENERAL_INQUIRY` | 없음 |
 
@@ -280,6 +280,7 @@ State는 `app/agent/state.py`의 `SafeFindState`로 정의한다. 기준 설계 
 |---|---|
 | `FOUND_CHILD` | 신고 채널, 발견한 아동의 보호 방법, 경찰의 발견 아동 처리 절차 |
 | `MISSING_CHILD`, `MISSING_ELDERLY` | 신고 채널, 경찰의 실종 신고 처리 절차 |
+| `MISSING_ADULT` | 가출인 신고 접수 절차, 경찰의 가출인 발견·수색 절차 |
 | `SIGHTING_REPORT` | 제보 채널, 경찰의 실종자 발견·수색 절차 |
 | `GENERAL_INQUIRY` | 문의한 제도·절차에 대한 공식 설명(고정 검색어 없음) |
 
@@ -292,6 +293,7 @@ State는 `app/agent/state.py`의 `SafeFindState`로 정의한다. 기준 설계 
 | `FOUND_CHILD` | 보호자가 확인되지 않은 아동등. 경찰관이 보호하면 보호실종아동등에 해당하며, 찾는실종아동등이 아님 | 발견자(보호자 아님) |
 | `MISSING_CHILD` | 찾는실종아동등 | 보호자 |
 | `MISSING_ELDERLY` | 치매환자이면 찾는실종아동등, 치매가 확인되지 않은 18세 이상의 사람이면 가출인 | 보호자 |
+| `MISSING_ADULT` | 일반 성인의 가출·실종. 18세 이상이며 실종아동등에 해당하지 않는 경우 가출인 절차 검토. 원문에 없는 나이·치매·장애 여부는 단정하지 않음 | 실종자를 찾는 신고자(보호자 여부는 원문에서 확인) |
 | `SIGHTING_REPORT` | 이미 실종된 찾는실종아동등 또는 가출인에 대한 목격 정보 | 목격자(보호자 아님) |
 | `GENERAL_INQUIRY` | 특정 사건이 아닌 제도·절차 문의 | 일반 문의자 |
 
@@ -304,7 +306,7 @@ State는 `app/agent/state.py`의 `SafeFindState`로 정의한다. 기준 설계 
 | 문서 | 조문 | 적용 유형 | 사유 |
 |---|---|---|---|
 | 실종아동등 및 가출인 업무처리 규칙 | 제14조 | `MISSING_CHILD`, `MISSING_ELDERLY`, `GENERAL_INQUIRY` | 보호자의 찾는실종아동등 신고를 받고 출동한 경찰관의 절차 |
-| 실종아동등 및 가출인 업무처리 규칙 | 제15조, 제16조 | `MISSING_ELDERLY`, `SIGHTING_REPORT`, `GENERAL_INQUIRY` | 가출인(18세 이상)의 신고 접수와 조치 |
+| 실종아동등 및 가출인 업무처리 규칙 | 제15조, 제16조 | `MISSING_ELDERLY`, `MISSING_ADULT`, `SIGHTING_REPORT`, `GENERAL_INQUIRY` | 가출인(18세 이상)의 신고 접수와 조치 |
 
 - **evaluate_evidence:** 적용 대상이 아닌 발췌문은 LLM에 제공하기 전에 제외하고, 제외 건수를 실행 기록에 남긴다.
 - **validate_report:** 규칙 검사에서 적용 대상이 아닌 조문을 인용한 안내를 「적용 대상 불일치」로 지적한다.

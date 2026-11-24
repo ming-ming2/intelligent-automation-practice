@@ -85,6 +85,7 @@ export const CASE_TYPE_LABELS: Record<string, string> = {
   FOUND_CHILD: '아동 발견',
   MISSING_CHILD: '아동 실종',
   MISSING_ELDERLY: '고령자 실종',
+  MISSING_ADULT: '성인 실종',
   SIGHTING_REPORT: '목격 제보',
   GENERAL_INQUIRY: '일반 문의',
   OTHER: '기타',
