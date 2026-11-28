@@ -1,0 +1,55 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+data/corpus.jsonl
+data/eval_cases.jsonl
+data/collection_manifest.json
+data/chunks.jsonl
+data/index_manifest.json
+data/chroma/
+data/*.sqlite*
+data/snapshots/
+data/collection_cache/
+results/
+frontend/node_modules/
+frontend/dist/
+
+# Historical data and private evaluation artifacts
+/data/snapshots/
+/data/collection_cache/
+/data/eval_*
+/data/full_eda_issues.csv
+/data/*.sqlite*
+
+# Historical implementation backups
+/archive/
+
+# Local secrets and environment files
+.env.*
+!.env.example
+
+# Generated artifacts
+*.pyc
+*.log
+/frontend/node_modules/
+/frontend/dist/
+/results/
+
+
+# Final repository privacy policy
+/.env
+/.env.*
+!/.env.example
+
+# Local runtime environments
+/.venv/
+/frontend/node_modules/
+/frontend/dist/
+__pycache__/
+.pytest_cache/
+
+# Private datasets and experiment artifacts
+/data/
+/results/
+/archive/
