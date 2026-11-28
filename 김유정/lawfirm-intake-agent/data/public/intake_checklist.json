@@ -1,0 +1,81 @@
+{
+  "_note": "분야별 1차 상담에 꼭 필요한 사실관계. 공개 가능한 고객 안내용 자료(가상 로펌 작성).",
+  "labor": {
+    "label": "노동(해고·임금·퇴직금)",
+    "required": {
+      "event_date": "해고(또는 퇴사·임금 미지급)가 있었던 날짜가 언제인가요?",
+      "company_size": "회사의 상시 근로자 수가 5명 이상인가요?",
+      "employment_period": "입사일과 근무 기간은 어떻게 되나요?"
+    },
+    "optional": {
+      "amount": "받지 못한 임금·퇴직금은 대략 얼마인가요?",
+      "written_notice": "해고 사유와 날짜를 서면(문서·이메일 등)으로 받으셨나요?"
+    }
+  },
+  "lease": {
+    "label": "임대차·부동산",
+    "required": {
+      "deposit_amount": "보증금은 얼마인가요?",
+      "contract_end_date": "임대차 계약 만료일은 언제인가요?",
+      "registration": "전입신고와 확정일자를 받으셨나요? 지금도 그 집에 거주 중인가요?"
+    },
+    "optional": {
+      "landlord_status": "집주인이 연락 두절이거나 집이 경매에 넘어갔나요?"
+    }
+  },
+  "family": {
+    "label": "가사(이혼·양육)",
+    "required": {
+      "marriage_period": "혼인 기간은 얼마나 되나요?",
+      "main_cause": "이혼을 고민하게 된 주된 사유는 무엇인가요?",
+      "children": "미성년 자녀가 있나요?"
+    },
+    "optional": {
+      "assets": "주요 재산(부동산·예금 등)은 어떻게 되나요?"
+    }
+  },
+  "inheritance": {
+    "label": "상속(유류분·상속포기)",
+    "required": {
+      "death_date": "돌아가신 날짜(상속개시일)는 언제인가요?",
+      "relationship": "고인과 어떤 관계인가요?",
+      "dispute_detail": "어떤 증여·유언·채무가 문제인가요? 그 사실을 언제 아셨나요?"
+    },
+    "optional": {
+      "estate_value": "상속재산이나 증여재산의 대략적 규모는 얼마인가요?"
+    }
+  },
+  "criminal": {
+    "label": "형사(사기·명예훼손 등)",
+    "required": {
+      "role": "피해자이신가요, 아니면 고소·수사를 받는 입장인가요?",
+      "event_date": "사건이 있었던 날짜는 언제인가요?",
+      "evidence": "갖고 계신 증거(대화 캡처, 계좌이체 내역, 녹음 등)는 무엇인가요?"
+    },
+    "optional": {
+      "investigation_status": "경찰·검찰에서 연락(출석 요구)을 받으셨나요?"
+    }
+  },
+  "traffic": {
+    "label": "교통사고·손해배상",
+    "required": {
+      "accident_date": "사고 날짜는 언제인가요?",
+      "injury": "부상 정도(진단 주수, 입원 여부)는 어떤가요?",
+      "insurance": "상대방과 본인의 보험 가입 여부, 보험사 처리 상황은 어떤가요?"
+    },
+    "optional": {
+      "fault": "사고 경위(신호, 차선, 안전벨트 착용 등)는 어떠했나요?"
+    }
+  },
+  "contract": {
+    "label": "민사·계약(매매·대여금)",
+    "required": {
+      "contract_type": "어떤 계약(매매, 대여, 용역 등)인가요?",
+      "amount": "관련 금액은 얼마인가요?",
+      "event_date": "계약일과 문제가 생긴 날짜는 언제인가요?"
+    },
+    "optional": {
+      "documents": "계약서, 차용증, 송금내역 등 서류가 있나요?"
+    }
+  }
+}

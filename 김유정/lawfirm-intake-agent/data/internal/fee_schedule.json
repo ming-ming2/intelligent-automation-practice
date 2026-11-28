@@ -1,0 +1,18 @@
+{
+  "_notice": "[목데이터] 가상의 내부 수임료 기준표. access=internal (고객 노출 금지, 변호사 상담 시 안내)",
+  "currency": "KRW",
+  "items": [
+    {"field": "labor", "case_type": "부당해고 구제신청(노동위원회)", "retainer": 3300000, "success_fee": "인정 금액의 10%"},
+    {"field": "labor", "case_type": "임금·퇴직금 청구 소송", "retainer": 2200000, "success_fee": "회수액의 12%"},
+    {"field": "lease", "case_type": "보증금 반환 소송", "retainer": 2200000, "success_fee": "회수액의 8%"},
+    {"field": "lease", "case_type": "임차권등기명령 신청", "retainer": 550000, "success_fee": "없음"},
+    {"field": "family", "case_type": "재판상 이혼(재산분할 포함)", "retainer": 5500000, "success_fee": "분할 인정액의 5%"},
+    {"field": "inheritance", "case_type": "유류분 반환 소송", "retainer": 4400000, "success_fee": "인정액의 7%"},
+    {"field": "inheritance", "case_type": "상속포기·한정승인", "retainer": 880000, "success_fee": "없음"},
+    {"field": "criminal", "case_type": "수사 단계 변호(피의자)", "retainer": 5500000, "success_fee": "불송치·불기소 시 5,500,000"},
+    {"field": "criminal", "case_type": "고소 대리(피해자)", "retainer": 3300000, "success_fee": "기소 시 2,200,000"},
+    {"field": "traffic", "case_type": "교통사고 손해배상", "retainer": 1100000, "success_fee": "증액분의 15%"},
+    {"field": "contract", "case_type": "대여금·매매대금 청구", "retainer": 2200000, "success_fee": "회수액의 10%"}
+  ],
+  "discount_policy": "법률구조 대상자 30% 할인, 재의뢰 고객 10% 할인 (파트너 승인 필요)"
+}

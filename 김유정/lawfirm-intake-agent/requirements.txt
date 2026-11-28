@@ -1,0 +1,8 @@
+langgraph>=1.0
+langchain-core>=1.0
+langchain-openai>=1.0
+rank-bm25>=0.2.2
+python-dotenv>=1.0
+streamlit>=1.50
+requests>=2.31
+langgraph-checkpoint-sqlite>=2.0

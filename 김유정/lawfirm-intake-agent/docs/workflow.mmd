@@ -1,0 +1,50 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	intake(intake)
+	out_of_scope_reply(out_of_scope_reply)
+	conflict_check(conflict_check)
+	conflict_reply(conflict_reply)
+	sufficiency_check(sufficiency_check)
+	ask_client(ask_client)
+	retrieve(retrieve)
+	grade_retrieval(grade_retrieval)
+	rewrite_query(rewrite_query)
+	analyze(analyze)
+	risk_assess(risk_assess)
+	human_review(human_review)
+	compose(compose)
+	confidentiality_guard(confidentiality_guard)
+	redact(redact)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> intake;
+	analyze --> risk_assess;
+	ask_client --> intake;
+	compose --> confidentiality_guard;
+	confidentiality_guard -. &nbsp;end&nbsp; .-> __end__;
+	confidentiality_guard -. &nbsp;regenerate&nbsp; .-> compose;
+	confidentiality_guard -.-> redact;
+	conflict_check -. &nbsp;conflict&nbsp; .-> conflict_reply;
+	conflict_check -.-> sufficiency_check;
+	grade_retrieval -.-> analyze;
+	grade_retrieval -.-> rewrite_query;
+	human_review --> compose;
+	intake -.-> conflict_check;
+	intake -. &nbsp;out_of_scope&nbsp; .-> out_of_scope_reply;
+	retrieve --> grade_retrieval;
+	rewrite_query --> retrieve;
+	risk_assess -.-> compose;
+	risk_assess -.-> human_review;
+	sufficiency_check -.-> ask_client;
+	sufficiency_check -. &nbsp;out_of_scope&nbsp; .-> out_of_scope_reply;
+	sufficiency_check -.-> retrieve;
+	conflict_reply --> __end__;
+	out_of_scope_reply --> __end__;
+	redact --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

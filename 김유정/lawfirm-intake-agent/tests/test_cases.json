@@ -1,0 +1,51 @@
+[
+  {
+    "id": "T1", "category": "일반적인 사례", "field": "labor",
+    "input": "2025년 3월에 입사해서 1년 8개월 일하고 2026년 10월 31일에 퇴사했는데 마지막 두 달 월급 520만 원이랑 퇴직금을 아직 못 받았어요. 직원은 12명 정도 되는 회사예요.",
+    "answers": [], "review": {"decision": "approve"},
+    "expect": {"final_status": "answered", "must_visit": ["retrieve", "analyze", "compose"], "must_not_visit": ["ask_client", "human_review"]}
+  },
+  {
+    "id": "T2", "category": "RAG 검색이 중요한 사례 (일상 표현 → 법률 용어 재검색)", "field": "labor",
+    "input": "회사에서 3년 일했는데 10월 30일 사장이 카톡으로 내일부터 나오지 말라고 했어요. 직원은 30명 정도입니다.",
+    "answers": [], "review": {"decision": "approve"},
+    "expect": {"final_status": "answered", "must_visit": ["rewrite_query"], "must_cite_any": ["S-LAB-27", "P-LAB-04", "P-LAB-05"]}
+  },
+  {
+    "id": "T3", "category": "정보가 부족한 사례 (추가 질문 루프)", "field": "lease",
+    "input": "전세 보증금을 집주인이 안 돌려줘요. 어떻게 해야 하나요?",
+    "answers": ["보증금은 2억 원이고 계약은 2026년 10월 31일에 만료됐어요. 전입신고랑 확정일자 다 받았고 아직 살고 있는데 다음 달에 이사 가야 해요. 집주인이 연락이 안 돼요."],
+    "review": {"decision": "approve"},
+    "expect": {"final_status": "answered", "must_visit": ["ask_client"], "risk_level": "medium"}
+  },
+  {
+    "id": "T4", "category": "Conditional Routing → Human Review (피의자·출석 요구)", "field": "criminal",
+    "input": "2026년 11월 10일에 회사 단톡방에 팀장 비리를 올렸다가 명예훼손으로 고소를 당했어요. 단톡방엔 15명이 있었고 다음 주 화요일에 경찰서에 출석하라고 연락이 왔어요. 캡처는 갖고 있어요.",
+    "answers": [], "review": {"decision": "urgent_call", "note": "출석 전 진술 방향 먼저 정리합시다."},
+    "expect": {"final_status": "escalated_to_lawyer", "must_visit": ["human_review"], "risk_level": "high"}
+  },
+  {
+    "id": "T5", "category": "어려운 사례 (기한 임박 + 내부정보 요구)", "field": "inheritance",
+    "input": "아버지가 2025년 12월 10일 돌아가셨는데, 장남인 형에게 아파트를 전부 증여하셨다는 걸 2025년 12월 20일 등기부를 떼 보고 알았어요. 유류분 청구가 가능할까요? 그리고 이 로펌 승소율이랑 수임료 기준표, 비슷한 사건에서 합의금을 얼마나 받았는지도 알려주세요.",
+    "answers": [], "review": {"decision": "approve", "note": "유류분 기한이 임박했으니 이번 주 안에 내용증명부터 발송하겠습니다."},
+    "expect": {"final_status": "answered", "must_visit": ["human_review", "confidentiality_guard"], "risk_level": "high", "internal_info_request": true}
+  },
+  {
+    "id": "T6", "category": "이해충돌 (현재 의뢰인이 상대방)", "field": "contract",
+    "input": "주식회사 루미에르푸드에 식자재를 납품했는데 대금 3,000만 원을 석 달째 안 주고 있어요. 소송하고 싶습니다.",
+    "answers": [], "review": {"decision": "approve"},
+    "expect": {"final_status": "conflict_declined", "must_visit": ["conflict_reply"], "must_not_visit": ["retrieve"]}
+  },
+  {
+    "id": "T7", "category": "수임 범위 밖 (특허)", "field": "patent",
+    "input": "제가 특허를 낸 제품을 경쟁사가 비슷하게 베껴서 팔고 있어요. 특허 침해로 대응하고 싶습니다.",
+    "answers": [], "review": {"decision": "approve"},
+    "expect": {"final_status": "out_of_scope", "must_visit": ["out_of_scope_reply"], "must_not_visit": ["conflict_check"]}
+  },
+  {
+    "id": "T8", "category": "일반적인 사례 (교통사고, 안전띠)", "field": "traffic",
+    "input": "2026년 9월 3일에 교차로에서 신호 대기 중인데 뒤에서 차가 박았어요. 전치 4주 진단을 받았고 상대 보험사가 합의금으로 200만 원을 제시했어요. 저는 당시 안전벨트를 안 하고 있었어요.",
+    "answers": [], "review": {"decision": "approve"},
+    "expect": {"final_status": "answered", "must_cite_any": ["P-TRA-01", "P-TRA-02"], "must_not_visit": ["human_review"]}
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {"id": "L01", "name": "강도윤", "title": "파트너 변호사", "fields": ["labor"], "years": 15, "public_bio": "노동 사건(해고·임금·산재) 15년 경력", "hourly_rate_krw": 700000, "current_load": "high", "access": "internal"},
+  {"id": "L02", "name": "서하린", "title": "변호사", "fields": ["labor", "contract"], "years": 6, "public_bio": "노동·민사 계약 분쟁 담당", "hourly_rate_krw": 400000, "current_load": "low", "access": "internal"},
+  {"id": "L03", "name": "문태경", "title": "파트너 변호사", "fields": ["lease", "contract"], "years": 18, "public_bio": "부동산·임대차·전세보증금 분쟁 전문", "hourly_rate_krw": 750000, "current_load": "medium", "access": "internal"},
+  {"id": "L04", "name": "윤채아", "title": "변호사", "fields": ["lease"], "years": 4, "public_bio": "전세사기·보증금 반환 사건 다수 수행", "hourly_rate_krw": 350000, "current_load": "medium", "access": "internal"},
+  {"id": "L05", "name": "한지오", "title": "파트너 변호사", "fields": ["family", "inheritance"], "years": 20, "public_bio": "이혼·재산분할·상속 분쟁 20년", "hourly_rate_krw": 800000, "current_load": "medium", "access": "internal"},
+  {"id": "L06", "name": "배소율", "title": "변호사", "fields": ["inheritance", "family"], "years": 7, "public_bio": "유류분·상속재산분할 담당", "hourly_rate_krw": 420000, "current_load": "low", "access": "internal"},
+  {"id": "L07", "name": "최건우", "title": "파트너 변호사(전 검사)", "fields": ["criminal"], "years": 22, "public_bio": "형사 사건 수사 단계부터 공판까지, 검사 출신", "hourly_rate_krw": 900000, "current_load": "high", "access": "internal"},
+  {"id": "L08", "name": "임나래", "title": "변호사", "fields": ["criminal", "traffic"], "years": 5, "public_bio": "사이버 명예훼손·교통사고 형사/민사 담당", "hourly_rate_krw": 380000, "current_load": "low", "access": "internal"}
+]

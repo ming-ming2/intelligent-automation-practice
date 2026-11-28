@@ -1,0 +1,21 @@
+party_name,aliases,party_type,relation,field,matter_id,status
+주식회사 다온테크솔루션,다온테크|다온테크솔루션|(주)다온테크,company,current_client,labor,M-2026-031,자문 진행중
+주식회사 루미에르푸드,루미에르푸드|루미에르|(주)루미에르푸드,company,current_client,contract,M-2026-044,소송 진행중
+청솔건설 주식회사,청솔건설|(주)청솔건설,company,former_client,contract,M-2024-112,종결
+주식회사 해담물류,해담물류|(주)해담물류,company,adverse_party,labor,M-2026-019,소송 진행중
+미르온 주식회사,미르온,company,current_client,labor,M-2026-052,자문 진행중
+주식회사 소담병원,소담병원|소담의료재단,company,adverse_party,traffic,M-2025-087,종결
+가온리얼티 주식회사,가온리얼티|가온부동산,company,adverse_party,lease,M-2026-063,소송 진행중
+주식회사 별빛아카데미,별빛아카데미|별빛학원,company,current_client,labor,M-2026-071,자문 진행중
+도화캐피탈 주식회사,도화캐피탈,company,former_client,contract,M-2023-201,종결
+주식회사 온새미커머스,온새미커머스|온새미,company,adverse_party,contract,M-2026-077,협상 진행중
+한서준,,person,current_client,family,M-2026-015,소송 진행중
+오지민,,person,adverse_party,family,M-2026-015,소송 진행중
+진태오,,person,current_client,inheritance,M-2026-022,소송 진행중
+진하람,,person,adverse_party,inheritance,M-2026-022,소송 진행중
+민가윤,,person,former_client,criminal,M-2025-140,종결
+류시헌,,person,current_client,criminal,M-2026-058,수사 진행중
+남궁도현,,person,adverse_party,criminal,M-2026-058,수사 진행중
+표서아,,person,current_client,lease,M-2026-066,소송 진행중
+탁윤재,,person,adverse_party,lease,M-2026-066,소송 진행중
+여은솔,,person,former_client,traffic,M-2024-090,종결
