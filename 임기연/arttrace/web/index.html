@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191715">
+  <title>ARTTRACE · 작품 출처 조사</title>
+  <link rel="icon" href="/artworks/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/gallery.css">
+  <link rel="stylesheet" href="/collection.css">
+  <link rel="stylesheet" href="/shell.css">
+  <link rel="stylesheet" href="/desk.css">
+  <link rel="stylesheet" href="/trace.css">
+  <link rel="stylesheet" href="/atlas.css">
+  <link rel="stylesheet" href="/edition.css">
+  <script type="module" src="/shell.js"></script>
+  <script src="/console.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <aside class="app-rail">
+    <a class="rail-brand" href="/" aria-label="Arttrace 조사 현황"><span class="brand-seal" aria-hidden="true">A</span><span class="rail-wordmark">Arttrace</span></a>
+    <button class="jump-trigger" id="jump-open" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span>빠른 이동</span><kbd>Ctrl K</kbd></button>
+    <nav class="rail-nav" aria-label="주 메뉴"><a href="/" lang="en" data-view-link="investigations"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>Investigations</a>
+<a href="/?view=catalog" lang="en" data-view-link="catalog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.4"/><path d="m4 18 5-5 4 3 4-5 4 5"/></svg>Collection</a>
+<a href="/?view=sources" lang="en" data-view-link="sources"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7l2 2h9v12H3zM3 6V4h7l2 2h7"/></svg>Stock Books</a></nav>
+    <a class="rail-foot" href="/?view=sources"><span class="archive-symbol" aria-hidden="true">▤</span><span>Getty Provenance Index<small>Knoedler Stock Books</small></span></a>
+  </aside>
+  <header class="app-bar"><div class="location"><a href="/">조사 콘솔</a><span aria-hidden="true">/</span><span id="location-title" lang="en">Investigations</span></div>
+    <div class="bar-actions"><button type="button" class="action-button" id="motion-toggle" hidden>모션 끄기</button><button class="action-button primary new-button" type="button" id="nav-new" data-action="new"><span class="control-mark control-plus" aria-hidden="true"></span>새 조사</button></div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <p id="notice" role="status" aria-live="polite" hidden></p>
+    <section id="catalog-view" hidden aria-labelledby="catalog-heading">
+      <header class="catalog-head edition-heading"><div><h1 id="catalog-heading" lang="en">The Collection</h1><p>Getty 장부에서 소장기관과 소장번호가 함께 확인되는 작품 항목입니다.</p></div>
+        <a href="/?view=sources">전체 장부 검색</a></header>
+      <div id="catalog-content"></div>
+    </section>
+    <section id="gallery-view" hidden aria-labelledby="gallery-heading">
+      <div class="exhibition">
+        <div class="exhibition-intro">
+          <a class="case-back" href="/?view=catalog">작품 카탈로그</a>
+          <h1 id="gallery-heading">예시 작품 열람</h1>
+          <div class="work-caption" aria-live="polite">
+            <p id="gallery-institution" class="work-institution">National Gallery of Art</p>
+            <h2 id="gallery-title" lang="en">George IV as Prince of Wales</h2>
+            <p id="gallery-artist" class="work-artist">Gainsborough Dupont · 1781</p>
+          </div>
+          <div class="gallery-actions">
+            <button type="button" class="action-button primary gallery-primary" data-action="gallery-open">이 작품 조사하기</button>
+            <button type="button" class="action-button gallery-secondary" data-action="gallery-zoom"><span class="control-mark control-search" aria-hidden="true"></span>이미지 확대</button>
+          </div>
+        </div>
+
+        <div class="exhibition-stage">
+          <div id="gallery-stage" class="gallery-stage" aria-label="작품 전시 공간" tabindex="0">
+            <div class="stage-light" aria-hidden="true"></div>
+            <div id="gallery-canvas" aria-hidden="true"></div>
+            <div class="gallery-static" aria-hidden="true">
+              <div class="display-frame is-center" data-frame="george-iv">
+                <img src="/artworks/george-iv.jpg" alt="" fetchpriority="high">
+              </div>
+              <div class="display-frame is-right" data-frame="prayer-in-the-mosque">
+                <img src="/artworks/prayer-in-the-mosque.jpg" alt="" loading="lazy">
+              </div>
+            </div>
+            <button type="button" class="gallery-arrow gallery-arrow-prev" data-action="gallery-prev" aria-label="이전 작품">←</button>
+            <button type="button" class="gallery-arrow gallery-arrow-next" data-action="gallery-next" aria-label="다음 작품">→</button>
+          </div>
+          <div class="stage-footer">
+            <p id="gallery-position" class="gallery-position">01 <span>/</span> 02</p>
+            <a id="gallery-source" href="https://www.nga.gov/artworks/105-george-iv-prince-wales" target="_blank" rel="noopener noreferrer">소장기관 기록 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="exhibition-index">
+        <div class="index-heading"><h2>전시 작품</h2><a href="/?view=investigations">저장된 조사 보기 <span aria-hidden="true">↗</span></a></div>
+        <div class="artwork-strip" aria-label="전시 작품 목록">
+          <button type="button" class="artwork-item" data-action="gallery-select" data-key="george-iv" aria-pressed="true">
+            <img src="/artworks/george-iv.jpg" alt="" loading="lazy"><span><strong lang="en">George IV as Prince of Wales</strong><span>Gainsborough Dupont</span></span>
+          </button>
+          <button type="button" class="artwork-item" data-action="gallery-select" data-key="prayer-in-the-mosque" aria-pressed="false">
+            <img src="/artworks/prayer-in-the-mosque.jpg" alt="" loading="lazy"><span><strong lang="en">Prayer in the Mosque</strong><span>Jean-Léon Gérôme</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="listing" aria-label="조사 현황"></section>
+
+    <section id="sources" hidden aria-labelledby="sources-title">
+      <div class="registry-head"><h1 id="sources-title" lang="en">Ledger Search</h1><p id="collection">Getty Provenance Index</p></div>
+      <section class="registry panel"><div class="registry-title"><h2>Knoedler 재고 장부</h2><a href="https://github.com/thegetty/provenance-index-csv/tree/main/knoedler" target="_blank" rel="noopener noreferrer">데이터 출처 ↗</a></div>
+      <form id="ledger-search"><label><span class="sr-only">검색 필드</span><select name="field"><option value="title">작품명</option><option value="artist">작가</option><option value="stock">재고 번호</option></select></label><label><span class="sr-only">장부 검색어</span><input required maxlength="300" name="q" type="search" placeholder="장부에 기록된 이름 또는 번호"></label><button class="action-button primary search-action"><span class="control-mark control-search" aria-hidden="true"></span>검색</button></form>
+      <div id="ledger-results" aria-live="polite"><p>장부의 원문 표기로 검색하세요. <button class="registry-example" type="button">The Coming Storm 검색</button></p></div></section>
+      <h2 class="registry-subtitle">소장기관 대조 자료</h2>
+      <div id="source-artworks" class="source-artworks"></div>
+    </section>
+
+    <section id="workspace" hidden></section>
+  </main>
+
+  <dialog id="jump-dialog" aria-labelledby="jump-heading"><div class="jump-head"><h2 id="jump-heading">빠른 이동</h2><button type="button" id="jump-close" class="icon-button" aria-label="닫기"><span class="control-mark control-close" aria-hidden="true"></span></button></div><input id="jump-query" type="search" autocomplete="off" aria-label="메뉴 또는 조사 검색" placeholder="작품명, 조사 ID 또는 메뉴 검색"><div id="jump-results"></div></dialog>
+  <dialog id="intake-dialog" aria-labelledby="intake-title">
+    <form id="intake-form">
+      <div class="heading compact"><h2 id="intake-title">새 조사</h2><button type="button" class="icon-button" data-action="close-intake" aria-label="닫기"><span class="control-mark control-close" aria-hidden="true"></span></button></div>
+      <p id="intake-work" class="intake-work" hidden></p>
+      <input type="hidden" name="catalog_id">
+      <input type="hidden" name="catalog_ref">
+      <input type="hidden" name="source_key">
+      <label>작품명<input name="title" maxlength="300"></label>
+      <label>작가<input name="artist" maxlength="180"></label>
+      <label>장부 재고 번호<input name="stock" maxlength="40"></label>
+      <label>확인할 연도 (선택)<input name="year" type="number" min="1000" max="9999" step="1" inputmode="numeric"></label>
+      <p id="intake-error" class="form-error" role="alert" hidden></p>
+      <div class="actions dialog-actions"><button type="button" class="action-button" id="intake-sample" data-action="sample">예시 입력</button><button class="action-button primary" type="submit">조사 시작</button></div>
+    </form>
+  </dialog>
+  <dialog id="gallery-zoom" aria-labelledby="zoom-title">
+    <div class="heading compact"><h2 id="zoom-title"></h2><div class="zoom-controls"><button type="button" class="action-button" id="zoom-study" aria-pressed="false"><span class="control-mark control-search" aria-hidden="true"></span>돋보기</button><button type="button" class="icon-button" data-action="close-zoom" aria-label="닫기"><span class="control-mark control-close" aria-hidden="true"></span></button></div></div>
+    <div id="zoom-stage" role="group" aria-label="그림의 세부를 보려면 방향키로 돋보기를 이동하세요.">
+      <img id="zoom-image" alt="">
+      <span id="zoom-lens" aria-hidden="true" hidden></span>
+    </div>
+    <p id="zoom-credit" class="muted"></p>
+  </dialog>
+  <dialog id="gallery-cases" aria-labelledby="gallery-cases-title">
+    <div class="heading compact"><h2 id="gallery-cases-title">이 작품의 조사</h2><button type="button" class="icon-button" data-action="close-gallery-cases" aria-label="닫기"><span class="control-mark control-close" aria-hidden="true"></span></button></div>
+    <ul id="gallery-case-links"></ul>
+    <div class="actions dialog-actions"><button type="button" class="action-button primary" data-action="gallery-new">새 조사</button></div>
+  </dialog>
+  <dialog id="review-dialog" aria-labelledby="review-title">
+    <form id="review-form">
+      <div class="heading compact"><h2 id="review-title">조사 검토</h2><button type="button" class="icon-button" data-action="close-review" aria-label="닫기"><span class="control-mark control-close" aria-hidden="true"></span></button></div>
+      <p id="review-context" class="muted"></p>
+      <label>판단 사유<textarea name="reason" rows="4" maxlength="500" required></textarea></label>
+      <p id="review-error" class="form-error" role="alert" hidden></p>
+      <div class="actions dialog-actions"><button class="action-button primary" type="submit">결정 저장</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
