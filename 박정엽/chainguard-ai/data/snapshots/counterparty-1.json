@@ -1,0 +1,282 @@
+{
+  "address": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+  "source_url": "https://eth.blockscout.com/api/v2/addresses/0xfc38f47163887453e8baaebd779bff80d02584b9/transactions",
+  "collected_at": "2026-11-26T03:43:03.973753+00:00",
+  "raw_sha256": "2a22a65dcb1b93bf4250e5a2f20beb6efdf510f1e8cbceda8a25ce163668b35f",
+  "transactions": [
+    {
+      "hash": "0x8be3351360651b5d4bdbbe1a88b3e9ed9896846ecce7c6aaf376e29371838df3",
+      "block": 26487384,
+      "timestamp": "2026-11-24T20:23:11.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "0x00000398232e2064f896018496b4b44b3d62751f",
+      "value_wei": "1000",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0x6a34697b2b9d807d1ebe58c40e9902361c2473725f472b947c8796f289e619d7",
+      "block": 26487373,
+      "timestamp": "2026-11-24T20:20:59.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "0x00000398232e2064f896018496b4b44b3d62751f",
+      "value_wei": "1000",
+      "asset": "ETH",
+      "success": false
+    },
+    {
+      "hash": "0x41995946cd0f4ec8489e3c37d103fc069cecb6fa96390f3029bfcd76693dec9e",
+      "block": 26487337,
+      "timestamp": "2026-11-24T20:13:47.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "0xc0f0f4ab324c46e55d02d0033343b4be8a55532d",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0x0abcdc309588990ba49c55753ebd3048ae0f84d60dfa60aea80685082c295518",
+      "block": 26487336,
+      "timestamp": "2026-11-24T20:13:35.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "0xd0a9a99c7c651b774ebb885de11b8720966df044",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0xa805fbcd4bf2e2b361a394eddd2ab4b2fa159e5d19115a2bec90b0dbf834b9aa",
+      "block": 26487336,
+      "timestamp": "2026-11-24T20:13:35.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "0xbbdae519b8be9d59baf487cb1721ff3b20547c71",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0x58aa3ceac099ee93835f6e80974b98376788de7acfa1ac33915db30ae617d5a7",
+      "block": 26487335,
+      "timestamp": "2026-11-24T20:13:23.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "0xfe551325e6206c03687fbb979665aa8690cf66e7",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0x1e51c4376774755dcb82ed4036c9fe66e79997fda2b5c02631b3b19b22a6b732",
+      "block": 26487335,
+      "timestamp": "2026-11-24T20:13:23.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "0x2d9f2c3a0937ac5a49fd6ffc3352786e93313280",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0x40715caca85de6a7a3ffd4fbc31dd6af4eea77f874d2e67ac802b72cf471b7c3",
+      "block": 26487334,
+      "timestamp": "2026-11-24T20:13:11.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "0x26f10278cb289557b71790aed1210602b7cd0d88",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0x8752039d0cf9ee170294db6ffce1b711fd1a72df61be6cad2350af2115619138",
+      "block": 26487330,
+      "timestamp": "2026-11-24T20:12:23.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "0x00000398232e2064f896018496b4b44b3d62751f",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0x2423d3f6922893588f47d1c550d25a1a356f82e558ef51e6fabcd916f4c221a6",
+      "block": 26486514,
+      "timestamp": "2026-11-24T17:28:35.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "0x73080e04299a5a123bf1dfa60d475c7f591fa614",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0x01e2967da92449f87238a8996c2fc1dabc2d11866f09723f50cc023a77b6d422",
+      "block": 26486513,
+      "timestamp": "2026-11-24T17:28:23.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0xe623ca2670924595e84b889d88a45bdb09b1e68b7a6832a6660a4acd65705a10",
+      "block": 26486461,
+      "timestamp": "2026-11-24T17:17:59.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "0x1f4f0465157571a64706f2d11d7c27e478e8fb73",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0xcc72b3e2df7904f809acee855581a291bfffb6a0aafee02b5f5e47725ebec56a",
+      "block": 26486183,
+      "timestamp": "2026-11-24T16:22:11.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "0x1f4f0465157571a64706f2d11d7c27e478e8fb73",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0xe15233e83f3bdee98b5709a9561eca5398e4b9334029ddc042d25f53ba056f9e",
+      "block": 26306630,
+      "timestamp": "2026-10-30T16:00:47.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "0x1f4f0465157571a64706f2d11d7c27e478e8fb73",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0x8f0929fd9450fc60dc3766080bb087c304da8abfef8153ea0b54e5eeeaff1d1f",
+      "block": 26286956,
+      "timestamp": "2026-10-27T22:11:47.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "0x73080e04299a5a123bf1dfa60d475c7f591fa614",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0xd708da876c8f3ca4bad27173bb15e1debf42876147dc5482dc53e1f5814bf2e0",
+      "block": 26286955,
+      "timestamp": "2026-10-27T22:11:35.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0x14ed9e9fb8af24e47a864805a9e3a069d69902566a27ae4d3045e4c9f1e17af6",
+      "block": 26277629,
+      "timestamp": "2026-10-26T15:02:47.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "0x73080e04299a5a123bf1dfa60d475c7f591fa614",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0x3cc36ffd44bf25a87fc39937891ba269f4bf29d8429eef927e850f31658edf1c",
+      "block": 26277625,
+      "timestamp": "2026-10-26T15:01:59.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "0x73080e04299a5a123bf1dfa60d475c7f591fa614",
+      "value_wei": "120000000000000",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0x16a8c1941d2cc298055d89bbf957873fc952dd550e3bb21837ab9fce931a9ef8",
+      "block": 26277597,
+      "timestamp": "2026-10-26T14:55:59.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "0x20ed7ed5dfecbd40d1667d120c16a75423ff2a12",
+      "value_wei": "150000000000000",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0x17e53ad21f2f11d822330ae2d64d6faf205e0f497b42fa0b76f87d2f601f9e3f",
+      "block": 26277593,
+      "timestamp": "2026-10-26T14:55:11.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "0x36bd7d5263d1eb27459e91597822ebc2e19a0682",
+      "value_wei": "150000000000000",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0xd6a7a9ec3ec95fb6d6f411839acbef7453bbf699fddd2ff927163bf2995f5b59",
+      "block": 26276866,
+      "timestamp": "2026-10-26T12:29:35.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0x3aebcef80b2ad7fba8761194e0d4932c47f9ca70013d934c6eb1521d5baeabce",
+      "block": 26276696,
+      "timestamp": "2026-10-26T11:55:35.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "0x1f4f0465157571a64706f2d11d7c27e478e8fb73",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0xaa10e830041158045f276bae1ad80747f535e709153a1dace17feb9d328edec2",
+      "block": 26210555,
+      "timestamp": "2026-10-17T06:43:11.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0xdca85fac9b02379170550ca52a44ece77e88fc96d133adfa750ce1c36c76fa8f",
+      "block": 26210553,
+      "timestamp": "2026-10-17T06:42:47.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0x771ae6f55f1086572feb661e74217ac4e428ea92de50168dfbd2535d509efa36",
+      "block": 26210447,
+      "timestamp": "2026-10-17T06:21:35.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0xf20e383451284a9a7a4aed0bd5ffd268edd65297e71c4dd9e3159e7122b77d45",
+      "block": 26199794,
+      "timestamp": "2026-10-15T18:44:47.000000Z",
+      "from": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "to": "",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0x89bf2a944e99cfd819d9f177b904624f6e67ba9c63f6b025cca78399cdc1483b",
+      "block": 26199420,
+      "timestamp": "2026-10-15T17:29:59.000000Z",
+      "from": "0xcf45c76c32602588bbc138880506f7fa4c170b7b",
+      "to": "0xfc38f47163887453e8baaebd779bff80d02584b9",
+      "value_wei": "1227560000000000",
+      "asset": "ETH",
+      "success": true
+    }
+  ],
+  "complete": true,
+  "scope": "Blockscout first page, normal transactions only; no internal/token transfers",
+  "start_block": 26199420,
+  "end_block": 26487384
+}

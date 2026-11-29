@@ -1,0 +1,32 @@
+[
+  {
+    "id": "fatf-red-flags",
+    "source_url": "https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Virtual-Assets-Red-Flag-Indicators.pdf",
+    "status": "failed",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "id": "ofac-guidance",
+    "title": "Sanctions Compliance Guidance for the Virtual Currency Industry",
+    "organization": "OFAC",
+    "source_url": "https://ofac.treasury.gov/media/913571/download",
+    "publication_date": "2021-10-15",
+    "pages": 28,
+    "sha256": "ad028f6af192b7c87cf48bab16a8229b963090218bd72c7e291bb57d4ca8baa2",
+    "collected_at": "2026-11-26T03:40:54.218217+00:00",
+    "kind": "real_official_document",
+    "status": "ok"
+  },
+  {
+    "id": "fincen-advisory",
+    "title": "FIN-2019-A003: Illicit Activity Involving Convertible Virtual Currency",
+    "organization": "FinCEN",
+    "source_url": "https://www.fincen.gov/system/files/advisory/2019-05-10/FinCEN%20Advisory%20CVC%20FINAL%20508.pdf",
+    "publication_date": "2019-05-09",
+    "pages": 12,
+    "sha256": "228e69fc0219ac2504fa5029e8bac88611e7832f4d2872ef013f0f49da61ba7b",
+    "collected_at": "2026-11-26T03:40:56.900670+00:00",
+    "kind": "real_official_document",
+    "status": "ok"
+  }
+]

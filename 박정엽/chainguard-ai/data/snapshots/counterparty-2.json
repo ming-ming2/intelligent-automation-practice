@@ -1,0 +1,32 @@
+{
+  "address": "0x235e874b44be6093ef9e6b67e7417cbc79588bb6",
+  "source_url": "https://eth.blockscout.com/api/v2/addresses/0x235e874b44be6093ef9e6b67e7417cbc79588bb6/transactions",
+  "collected_at": "2026-11-26T03:43:05.925009+00:00",
+  "raw_sha256": "025e05ed1018ea56d7f859e41ce233d23d4ddf41303dc9c7b7dc354e2d12f28f",
+  "transactions": [
+    {
+      "hash": "0x347cb066f6cd0a9f43bb13216d55de8e4981b155ac93a39735785a01adc7e297",
+      "block": 26470297,
+      "timestamp": "2026-11-22T11:16:23.000000Z",
+      "from": "0x235e874b44be6093ef9e6b67e7417cbc79588bb6",
+      "to": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "value_wei": "11710000000000",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0xd1fea480e5abe8d116035a3b39f1d05502549a8baf85e7b6b763020e5396cb18",
+      "block": 26469938,
+      "timestamp": "2026-11-22T10:04:35.000000Z",
+      "from": "0xbb5980cc9bd4d6d33c329a87f24e285594e5b47b",
+      "to": "0x235e874b44be6093ef9e6b67e7417cbc79588bb6",
+      "value_wei": "20000000000000",
+      "asset": "ETH",
+      "success": true
+    }
+  ],
+  "complete": true,
+  "scope": "Blockscout first page, normal transactions only; no internal/token transfers",
+  "start_block": 26469938,
+  "end_block": 26470297
+}

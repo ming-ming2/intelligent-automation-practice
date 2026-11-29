@@ -1,0 +1,1111 @@
+{
+  "executed_at": "2026-11-26T04:02:01.226324+00:00",
+  "engine": "LOCAL_RULES (not an LLM evaluation)",
+  "retrieval": "Local lexical hashing (no semantic model)",
+  "data_level": "B: real transactions/documents + synthetic business requests; controlled failed query in TC-03",
+  "results": [
+    {
+      "id": "TC-01",
+      "title": "공개 거래 조사 및 검토 완료",
+      "address": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "blocks": [
+        26221944,
+        26486513
+      ],
+      "source_url": "https://eth.blockscout.com/api/v2/addresses/0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045/transactions",
+      "snapshot_sha256": "81ea6a6abe5ca53991e100adbcfd5da35cd6c1e6b41c50b7e86f8609dd16b58a",
+      "collected_at": "2026-11-26T03:43:01.254275+00:00",
+      "passed": true,
+      "checks": {
+        "human_interrupt": true,
+        "citations_exist": true,
+        "terminal_status": true
+      },
+      "status": "COMPLETED",
+      "priority": "LOW",
+      "elapsed_seconds": 0.0108,
+      "searches": 1,
+      "retrieval_history": [
+        {
+          "query": "virtual currency transaction patterns counterparty history risk based review business purpose source funds",
+          "evidence_ids": [
+            "fincen-advisory-p8-0",
+            "ofac-guidance-p19-0",
+            "ofac-guidance-p9-0",
+            "fincen-advisory-p10-0",
+            "ofac-guidance-p19-280"
+          ],
+          "at": "2026-11-26T04:02:01.174825+00:00"
+        }
+      ],
+      "expansion_counts": [],
+      "events": [
+        {
+          "seq": 1,
+          "node": "intake_case",
+          "kind": "started",
+          "message": "intake_case 실행",
+          "at": "2026-11-26T04:02:01.170460+00:00"
+        },
+        {
+          "seq": 2,
+          "node": "intake_case",
+          "kind": "completed",
+          "message": "intake_case 완료",
+          "at": "2026-11-26T04:02:01.170780+00:00"
+        },
+        {
+          "seq": 3,
+          "node": "fetch_transactions",
+          "kind": "started",
+          "message": "fetch_transactions 실행",
+          "at": "2026-11-26T04:02:01.171246+00:00"
+        },
+        {
+          "seq": 4,
+          "node": "fetch_transactions",
+          "kind": "completed",
+          "message": "실제 거래 50건 확보 / real_api_snapshot",
+          "at": "2026-11-26T04:02:01.171712+00:00"
+        },
+        {
+          "seq": 5,
+          "node": "analyze_transactions",
+          "kind": "started",
+          "message": "analyze_transactions 실행",
+          "at": "2026-11-26T04:02:01.172073+00:00"
+        },
+        {
+          "seq": 6,
+          "node": "analyze_transactions",
+          "kind": "completed",
+          "message": "거래 특징 계산 / 상대방 14개 / 공식 목록 일치 0개",
+          "at": "2026-11-26T04:02:01.172495+00:00"
+        },
+        {
+          "seq": 7,
+          "node": "plan_retrieval",
+          "kind": "started",
+          "message": "plan_retrieval 실행",
+          "at": "2026-11-26T04:02:01.172862+00:00"
+        },
+        {
+          "seq": 8,
+          "node": "plan_retrieval",
+          "kind": "completed",
+          "message": "조사 사유와 관측 사실을 검색 질의로 구성",
+          "at": "2026-11-26T04:02:01.173159+00:00"
+        },
+        {
+          "seq": 9,
+          "node": "retrieve_guidance",
+          "kind": "started",
+          "message": "retrieve_guidance 실행",
+          "at": "2026-11-26T04:02:01.173476+00:00"
+        },
+        {
+          "seq": 10,
+          "node": "retrieve_guidance",
+          "kind": "completed",
+          "message": "실제 문서 5개 구간 검색 / 질의: virtual currency transaction patterns counterparty history risk based review business purpose source funds",
+          "at": "2026-11-26T04:02:01.174829+00:00"
+        },
+        {
+          "seq": 11,
+          "node": "evaluate_gaps",
+          "kind": "started",
+          "message": "evaluate_gaps 실행",
+          "at": "2026-11-26T04:02:01.175149+00:00"
+        },
+        {
+          "seq": 12,
+          "node": "evaluate_gaps",
+          "kind": "routing",
+          "message": "확보한 거래와 문서 근거를 정리합니다. 거래 목적·고객 정보는 공개 원장으로 확인할 수 없어 담당자에게 요청합니다.",
+          "at": "2026-11-26T04:02:01.175444+00:00",
+          "action": "report",
+          "evidence_ids": [
+            "fincen-advisory-p8-0",
+            "ofac-guidance-p19-0"
+          ],
+          "target_address": ""
+        },
+        {
+          "seq": 13,
+          "node": "evaluate_gaps",
+          "kind": "completed",
+          "message": "evaluate_gaps 완료",
+          "at": "2026-11-26T04:02:01.175687+00:00"
+        },
+        {
+          "seq": 14,
+          "node": "draft_report",
+          "kind": "started",
+          "message": "draft_report 실행",
+          "at": "2026-11-26T04:02:01.176029+00:00"
+        },
+        {
+          "seq": 15,
+          "node": "draft_report",
+          "kind": "completed",
+          "message": "거래 사실·검색 근거·미확인 항목을 연결한 보고서 초안 생성",
+          "at": "2026-11-26T04:02:01.176290+00:00"
+        },
+        {
+          "seq": 16,
+          "node": "human_review",
+          "kind": "completed",
+          "message": "담당자 결정: approve / 증빙: unverified",
+          "at": "2026-11-26T04:02:01.177953+00:00"
+        },
+        {
+          "seq": 17,
+          "node": "finalize_report",
+          "kind": "started",
+          "message": "finalize_report 실행",
+          "at": "2026-11-26T04:02:01.178458+00:00"
+        },
+        {
+          "seq": 18,
+          "node": "finalize_report",
+          "kind": "completed",
+          "message": "검토 의견을 반영해 보고서 저장 및 Workflow 종료",
+          "at": "2026-11-26T04:02:01.178744+00:00"
+        }
+      ]
+    },
+    {
+      "id": "TC-02",
+      "title": "공식 제재 목록 직접 일치",
+      "address": "0x252a8bd2319d8a555b872990601221b3a2053bce",
+      "blocks": [
+        20382949,
+        26372924
+      ],
+      "source_url": "https://eth.blockscout.com/api/v2/addresses/0x252a8bd2319d8a555b872990601221b3a2053bce/transactions",
+      "snapshot_sha256": "66716ee4bdd38e4a13b438b2edbed88f643958a5ac58a6b87b83b0f661b5c3c0",
+      "collected_at": "2026-11-26T03:43:06.807436+00:00",
+      "passed": true,
+      "checks": {
+        "human_interrupt": true,
+        "citations_exist": true,
+        "terminal_status": true,
+        "direct_match": true
+      },
+      "status": "COMPLETED",
+      "priority": "HIGH",
+      "elapsed_seconds": 0.009,
+      "searches": 1,
+      "retrieval_history": [
+        {
+          "query": "virtual currency sanctions screening wallet address risk assessment compliance",
+          "evidence_ids": [
+            "ofac-guidance-p28-0",
+            "ofac-guidance-p19-280",
+            "ofac-guidance-p3-0",
+            "ofac-guidance-p16-0",
+            "ofac-guidance-p14-0"
+          ],
+          "at": "2026-11-26T04:02:01.184320+00:00"
+        }
+      ],
+      "expansion_counts": [],
+      "events": [
+        {
+          "seq": 19,
+          "node": "intake_case",
+          "kind": "started",
+          "message": "intake_case 실행",
+          "at": "2026-11-26T04:02:01.180045+00:00"
+        },
+        {
+          "seq": 20,
+          "node": "intake_case",
+          "kind": "completed",
+          "message": "intake_case 완료",
+          "at": "2026-11-26T04:02:01.180292+00:00"
+        },
+        {
+          "seq": 21,
+          "node": "fetch_transactions",
+          "kind": "started",
+          "message": "fetch_transactions 실행",
+          "at": "2026-11-26T04:02:01.180615+00:00"
+        },
+        {
+          "seq": 22,
+          "node": "fetch_transactions",
+          "kind": "completed",
+          "message": "실제 거래 9건 확보 / real_api_snapshot",
+          "at": "2026-11-26T04:02:01.181498+00:00"
+        },
+        {
+          "seq": 23,
+          "node": "analyze_transactions",
+          "kind": "started",
+          "message": "analyze_transactions 실행",
+          "at": "2026-11-26T04:02:01.181861+00:00"
+        },
+        {
+          "seq": 24,
+          "node": "analyze_transactions",
+          "kind": "completed",
+          "message": "거래 특징 계산 / 상대방 3개 / 공식 목록 일치 1개",
+          "at": "2026-11-26T04:02:01.182255+00:00"
+        },
+        {
+          "seq": 25,
+          "node": "plan_retrieval",
+          "kind": "started",
+          "message": "plan_retrieval 실행",
+          "at": "2026-11-26T04:02:01.182572+00:00"
+        },
+        {
+          "seq": 26,
+          "node": "plan_retrieval",
+          "kind": "completed",
+          "message": "조사 사유와 관측 사실을 검색 질의로 구성",
+          "at": "2026-11-26T04:02:01.182869+00:00"
+        },
+        {
+          "seq": 27,
+          "node": "retrieve_guidance",
+          "kind": "started",
+          "message": "retrieve_guidance 실행",
+          "at": "2026-11-26T04:02:01.183164+00:00"
+        },
+        {
+          "seq": 28,
+          "node": "retrieve_guidance",
+          "kind": "completed",
+          "message": "실제 문서 5개 구간 검색 / 질의: virtual currency sanctions screening wallet address risk assessment compliance",
+          "at": "2026-11-26T04:02:01.184323+00:00"
+        },
+        {
+          "seq": 29,
+          "node": "evaluate_gaps",
+          "kind": "started",
+          "message": "evaluate_gaps 실행",
+          "at": "2026-11-26T04:02:01.184634+00:00"
+        },
+        {
+          "seq": 30,
+          "node": "evaluate_gaps",
+          "kind": "routing",
+          "message": "확보한 거래와 문서 근거를 정리합니다. 거래 목적·고객 정보는 공개 원장으로 확인할 수 없어 담당자에게 요청합니다.",
+          "at": "2026-11-26T04:02:01.184943+00:00",
+          "action": "report",
+          "evidence_ids": [
+            "ofac-guidance-p28-0",
+            "ofac-guidance-p19-280"
+          ],
+          "target_address": ""
+        },
+        {
+          "seq": 31,
+          "node": "evaluate_gaps",
+          "kind": "completed",
+          "message": "evaluate_gaps 완료",
+          "at": "2026-11-26T04:02:01.185144+00:00"
+        },
+        {
+          "seq": 32,
+          "node": "draft_report",
+          "kind": "started",
+          "message": "draft_report 실행",
+          "at": "2026-11-26T04:02:01.185532+00:00"
+        },
+        {
+          "seq": 33,
+          "node": "draft_report",
+          "kind": "completed",
+          "message": "거래 사실·검색 근거·미확인 항목을 연결한 보고서 초안 생성",
+          "at": "2026-11-26T04:02:01.185809+00:00"
+        },
+        {
+          "seq": 34,
+          "node": "human_review",
+          "kind": "completed",
+          "message": "담당자 결정: approve / 증빙: unverified",
+          "at": "2026-11-26T04:02:01.187105+00:00"
+        },
+        {
+          "seq": 35,
+          "node": "finalize_report",
+          "kind": "started",
+          "message": "finalize_report 실행",
+          "at": "2026-11-26T04:02:01.187673+00:00"
+        },
+        {
+          "seq": 36,
+          "node": "finalize_report",
+          "kind": "completed",
+          "message": "검토 의견을 반영해 보고서 저장 및 Workflow 종료",
+          "at": "2026-11-26T04:02:01.187912+00:00"
+        }
+      ]
+    },
+    {
+      "id": "TC-03",
+      "title": "검색 결과 부족 후 재검색",
+      "address": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "blocks": [
+        26221944,
+        26486513
+      ],
+      "source_url": "https://eth.blockscout.com/api/v2/addresses/0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045/transactions",
+      "snapshot_sha256": "81ea6a6abe5ca53991e100adbcfd5da35cd6c1e6b41c50b7e86f8609dd16b58a",
+      "collected_at": "2026-11-26T03:43:01.254275+00:00",
+      "passed": true,
+      "checks": {
+        "human_interrupt": true,
+        "citations_exist": true,
+        "terminal_status": true,
+        "rewrite_recovered": true
+      },
+      "status": "COMPLETED",
+      "priority": "LOW",
+      "elapsed_seconds": 0.011,
+      "searches": 2,
+      "retrieval_history": [
+        {
+          "query": "xqzvbl noplkg",
+          "evidence_ids": [],
+          "at": "2026-11-26T04:02:01.192716+00:00"
+        },
+        {
+          "query": "virtual currency transaction patterns counterparty history risk based review business purpose source funds customer due diligence unusual repeated transfers legitimate economic explanation",
+          "evidence_ids": [
+            "ofac-guidance-p20-280",
+            "ofac-guidance-p19-0",
+            "fincen-advisory-p8-0",
+            "ofac-guidance-p19-280",
+            "ofac-guidance-p9-0"
+          ],
+          "at": "2026-11-26T04:02:01.195491+00:00"
+        }
+      ],
+      "expansion_counts": [],
+      "events": [
+        {
+          "seq": 37,
+          "node": "intake_case",
+          "kind": "started",
+          "message": "intake_case 실행",
+          "at": "2026-11-26T04:02:01.189079+00:00"
+        },
+        {
+          "seq": 38,
+          "node": "intake_case",
+          "kind": "completed",
+          "message": "intake_case 완료",
+          "at": "2026-11-26T04:02:01.189311+00:00"
+        },
+        {
+          "seq": 39,
+          "node": "fetch_transactions",
+          "kind": "started",
+          "message": "fetch_transactions 실행",
+          "at": "2026-11-26T04:02:01.189625+00:00"
+        },
+        {
+          "seq": 40,
+          "node": "fetch_transactions",
+          "kind": "completed",
+          "message": "실제 거래 50건 확보 / real_api_snapshot",
+          "at": "2026-11-26T04:02:01.189959+00:00"
+        },
+        {
+          "seq": 41,
+          "node": "analyze_transactions",
+          "kind": "started",
+          "message": "analyze_transactions 실행",
+          "at": "2026-11-26T04:02:01.190265+00:00"
+        },
+        {
+          "seq": 42,
+          "node": "analyze_transactions",
+          "kind": "completed",
+          "message": "거래 특징 계산 / 상대방 14개 / 공식 목록 일치 0개",
+          "at": "2026-11-26T04:02:01.190701+00:00"
+        },
+        {
+          "seq": 43,
+          "node": "plan_retrieval",
+          "kind": "started",
+          "message": "plan_retrieval 실행",
+          "at": "2026-11-26T04:02:01.191003+00:00"
+        },
+        {
+          "seq": 44,
+          "node": "plan_retrieval",
+          "kind": "completed",
+          "message": "조사 사유와 관측 사실을 검색 질의로 구성",
+          "at": "2026-11-26T04:02:01.191243+00:00"
+        },
+        {
+          "seq": 45,
+          "node": "retrieve_guidance",
+          "kind": "started",
+          "message": "retrieve_guidance 실행",
+          "at": "2026-11-26T04:02:01.191536+00:00"
+        },
+        {
+          "seq": 46,
+          "node": "retrieve_guidance",
+          "kind": "completed",
+          "message": "실제 문서 0개 구간 검색 / 질의: xqzvbl noplkg",
+          "at": "2026-11-26T04:02:01.192720+00:00"
+        },
+        {
+          "seq": 47,
+          "node": "evaluate_gaps",
+          "kind": "started",
+          "message": "evaluate_gaps 실행",
+          "at": "2026-11-26T04:02:01.193016+00:00"
+        },
+        {
+          "seq": 48,
+          "node": "evaluate_gaps",
+          "kind": "routing",
+          "message": "현재 검색으로 조사에 사용할 문서 구간을 확보하지 못했습니다.",
+          "at": "2026-11-26T04:02:01.193250+00:00",
+          "action": "rewrite",
+          "evidence_ids": [],
+          "target_address": ""
+        },
+        {
+          "seq": 49,
+          "node": "evaluate_gaps",
+          "kind": "completed",
+          "message": "evaluate_gaps 완료",
+          "at": "2026-11-26T04:02:01.193439+00:00"
+        },
+        {
+          "seq": 50,
+          "node": "rewrite_query",
+          "kind": "started",
+          "message": "rewrite_query 실행",
+          "at": "2026-11-26T04:02:01.193785+00:00"
+        },
+        {
+          "seq": 51,
+          "node": "rewrite_query",
+          "kind": "completed",
+          "message": "부족한 근거를 보완하도록 검색 질의 재작성",
+          "at": "2026-11-26T04:02:01.194062+00:00"
+        },
+        {
+          "seq": 52,
+          "node": "retrieve_guidance",
+          "kind": "started",
+          "message": "retrieve_guidance 실행",
+          "at": "2026-11-26T04:02:01.194365+00:00"
+        },
+        {
+          "seq": 53,
+          "node": "retrieve_guidance",
+          "kind": "completed",
+          "message": "실제 문서 5개 구간 검색 / 질의: virtual currency transaction patterns counterparty history risk based review business purpose source funds customer due diligence unusual repeated transfers legitimate economic explanation",
+          "at": "2026-11-26T04:02:01.195495+00:00"
+        },
+        {
+          "seq": 54,
+          "node": "evaluate_gaps",
+          "kind": "started",
+          "message": "evaluate_gaps 실행",
+          "at": "2026-11-26T04:02:01.195806+00:00"
+        },
+        {
+          "seq": 55,
+          "node": "evaluate_gaps",
+          "kind": "routing",
+          "message": "확보한 거래와 문서 근거를 정리합니다. 거래 목적·고객 정보는 공개 원장으로 확인할 수 없어 담당자에게 요청합니다.",
+          "at": "2026-11-26T04:02:01.196114+00:00",
+          "action": "report",
+          "evidence_ids": [
+            "ofac-guidance-p20-280",
+            "ofac-guidance-p19-0"
+          ],
+          "target_address": ""
+        },
+        {
+          "seq": 56,
+          "node": "evaluate_gaps",
+          "kind": "completed",
+          "message": "evaluate_gaps 완료",
+          "at": "2026-11-26T04:02:01.196313+00:00"
+        },
+        {
+          "seq": 57,
+          "node": "draft_report",
+          "kind": "started",
+          "message": "draft_report 실행",
+          "at": "2026-11-26T04:02:01.196644+00:00"
+        },
+        {
+          "seq": 58,
+          "node": "draft_report",
+          "kind": "completed",
+          "message": "거래 사실·검색 근거·미확인 항목을 연결한 보고서 초안 생성",
+          "at": "2026-11-26T04:02:01.196866+00:00"
+        },
+        {
+          "seq": 59,
+          "node": "human_review",
+          "kind": "completed",
+          "message": "담당자 결정: approve / 증빙: unverified",
+          "at": "2026-11-26T04:02:01.198242+00:00"
+        },
+        {
+          "seq": 60,
+          "node": "finalize_report",
+          "kind": "started",
+          "message": "finalize_report 실행",
+          "at": "2026-11-26T04:02:01.198742+00:00"
+        },
+        {
+          "seq": 61,
+          "node": "finalize_report",
+          "kind": "completed",
+          "message": "검토 의견을 반영해 보고서 저장 및 Workflow 종료",
+          "at": "2026-11-26T04:02:01.199014+00:00"
+        }
+      ]
+    },
+    {
+      "id": "TC-04",
+      "title": "담당자 추가 조사 및 재개",
+      "address": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "blocks": [
+        26221944,
+        26486513
+      ],
+      "source_url": "https://eth.blockscout.com/api/v2/addresses/0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045/transactions",
+      "snapshot_sha256": "81ea6a6abe5ca53991e100adbcfd5da35cd6c1e6b41c50b7e86f8609dd16b58a",
+      "collected_at": "2026-11-26T03:43:01.254275+00:00",
+      "passed": true,
+      "checks": {
+        "human_interrupt": true,
+        "citations_exist": true,
+        "terminal_status": true,
+        "real_expansion": true
+      },
+      "status": "COMPLETED",
+      "priority": "LOW",
+      "elapsed_seconds": 0.0178,
+      "searches": 3,
+      "retrieval_history": [
+        {
+          "query": "virtual currency transaction patterns counterparty history risk based review business purpose source funds",
+          "evidence_ids": [
+            "fincen-advisory-p8-0",
+            "ofac-guidance-p19-0",
+            "ofac-guidance-p9-0",
+            "fincen-advisory-p10-0",
+            "ofac-guidance-p19-280"
+          ],
+          "at": "2026-11-26T04:02:01.203993+00:00"
+        },
+        {
+          "query": "virtual currency transaction patterns counterparty history risk based review business purpose source funds customer due diligence unusual repeated transfers legitimate economic explanation",
+          "evidence_ids": [
+            "ofac-guidance-p20-280",
+            "ofac-guidance-p19-0",
+            "fincen-advisory-p8-0",
+            "ofac-guidance-p19-280",
+            "ofac-guidance-p9-0"
+          ],
+          "at": "2026-11-26T04:02:01.209098+00:00"
+        },
+        {
+          "query": "virtual currency transaction patterns counterparty history risk based review business purpose source funds",
+          "evidence_ids": [
+            "fincen-advisory-p8-0",
+            "ofac-guidance-p19-0",
+            "ofac-guidance-p9-0",
+            "fincen-advisory-p10-0",
+            "ofac-guidance-p19-280"
+          ],
+          "at": "2026-11-26T04:02:01.213515+00:00"
+        }
+      ],
+      "expansion_counts": [
+        3
+      ],
+      "events": [
+        {
+          "seq": 62,
+          "node": "intake_case",
+          "kind": "started",
+          "message": "intake_case 실행",
+          "at": "2026-11-26T04:02:01.200200+00:00"
+        },
+        {
+          "seq": 63,
+          "node": "intake_case",
+          "kind": "completed",
+          "message": "intake_case 완료",
+          "at": "2026-11-26T04:02:01.200486+00:00"
+        },
+        {
+          "seq": 64,
+          "node": "fetch_transactions",
+          "kind": "started",
+          "message": "fetch_transactions 실행",
+          "at": "2026-11-26T04:02:01.200831+00:00"
+        },
+        {
+          "seq": 65,
+          "node": "fetch_transactions",
+          "kind": "completed",
+          "message": "실제 거래 50건 확보 / real_api_snapshot",
+          "at": "2026-11-26T04:02:01.201218+00:00"
+        },
+        {
+          "seq": 66,
+          "node": "analyze_transactions",
+          "kind": "started",
+          "message": "analyze_transactions 실행",
+          "at": "2026-11-26T04:02:01.201527+00:00"
+        },
+        {
+          "seq": 67,
+          "node": "analyze_transactions",
+          "kind": "completed",
+          "message": "거래 특징 계산 / 상대방 14개 / 공식 목록 일치 0개",
+          "at": "2026-11-26T04:02:01.201945+00:00"
+        },
+        {
+          "seq": 68,
+          "node": "plan_retrieval",
+          "kind": "started",
+          "message": "plan_retrieval 실행",
+          "at": "2026-11-26T04:02:01.202249+00:00"
+        },
+        {
+          "seq": 69,
+          "node": "plan_retrieval",
+          "kind": "completed",
+          "message": "조사 사유와 관측 사실을 검색 질의로 구성",
+          "at": "2026-11-26T04:02:01.202524+00:00"
+        },
+        {
+          "seq": 70,
+          "node": "retrieve_guidance",
+          "kind": "started",
+          "message": "retrieve_guidance 실행",
+          "at": "2026-11-26T04:02:01.202841+00:00"
+        },
+        {
+          "seq": 71,
+          "node": "retrieve_guidance",
+          "kind": "completed",
+          "message": "실제 문서 5개 구간 검색 / 질의: virtual currency transaction patterns counterparty history risk based review business purpose source funds",
+          "at": "2026-11-26T04:02:01.203996+00:00"
+        },
+        {
+          "seq": 72,
+          "node": "evaluate_gaps",
+          "kind": "started",
+          "message": "evaluate_gaps 실행",
+          "at": "2026-11-26T04:02:01.204310+00:00"
+        },
+        {
+          "seq": 73,
+          "node": "evaluate_gaps",
+          "kind": "routing",
+          "message": "확보한 거래와 문서 근거를 정리합니다. 거래 목적·고객 정보는 공개 원장으로 확인할 수 없어 담당자에게 요청합니다.",
+          "at": "2026-11-26T04:02:01.204592+00:00",
+          "action": "report",
+          "evidence_ids": [
+            "fincen-advisory-p8-0",
+            "ofac-guidance-p19-0"
+          ],
+          "target_address": ""
+        },
+        {
+          "seq": 74,
+          "node": "evaluate_gaps",
+          "kind": "completed",
+          "message": "evaluate_gaps 완료",
+          "at": "2026-11-26T04:02:01.204835+00:00"
+        },
+        {
+          "seq": 75,
+          "node": "draft_report",
+          "kind": "started",
+          "message": "draft_report 실행",
+          "at": "2026-11-26T04:02:01.205156+00:00"
+        },
+        {
+          "seq": 76,
+          "node": "draft_report",
+          "kind": "completed",
+          "message": "거래 사실·검색 근거·미확인 항목을 연결한 보고서 초안 생성",
+          "at": "2026-11-26T04:02:01.205430+00:00"
+        },
+        {
+          "seq": 77,
+          "node": "human_review",
+          "kind": "completed",
+          "message": "담당자 결정: investigate / 증빙: unverified",
+          "at": "2026-11-26T04:02:01.206696+00:00"
+        },
+        {
+          "seq": 78,
+          "node": "human_review",
+          "kind": "routing",
+          "message": "담당자 추가 조사 요청으로 기존 Workflow 재개",
+          "at": "2026-11-26T04:02:01.207032+00:00",
+          "action": "rewrite"
+        },
+        {
+          "seq": 79,
+          "node": "rewrite_query",
+          "kind": "started",
+          "message": "rewrite_query 실행",
+          "at": "2026-11-26T04:02:01.207427+00:00"
+        },
+        {
+          "seq": 80,
+          "node": "rewrite_query",
+          "kind": "completed",
+          "message": "부족한 근거를 보완하도록 검색 질의 재작성",
+          "at": "2026-11-26T04:02:01.207677+00:00"
+        },
+        {
+          "seq": 81,
+          "node": "retrieve_guidance",
+          "kind": "started",
+          "message": "retrieve_guidance 실행",
+          "at": "2026-11-26T04:02:01.207995+00:00"
+        },
+        {
+          "seq": 82,
+          "node": "retrieve_guidance",
+          "kind": "completed",
+          "message": "실제 문서 5개 구간 검색 / 질의: virtual currency transaction patterns counterparty history risk based review business purpose source funds customer due diligence unusual repeated transfers legitimate economic explanation",
+          "at": "2026-11-26T04:02:01.209102+00:00"
+        },
+        {
+          "seq": 83,
+          "node": "evaluate_gaps",
+          "kind": "started",
+          "message": "evaluate_gaps 실행",
+          "at": "2026-11-26T04:02:01.209407+00:00"
+        },
+        {
+          "seq": 84,
+          "node": "evaluate_gaps",
+          "kind": "routing",
+          "message": "검색된 문서에 거래 패턴·주소·고객확인 관련 검토 내용이 있고, 미확인 상대방이 있어 거래 기록을 추가 확인합니다. 이는 프로젝트의 조사 정책입니다.",
+          "at": "2026-11-26T04:02:01.209716+00:00",
+          "action": "expand",
+          "evidence_ids": [
+            "ofac-guidance-p19-0"
+          ],
+          "target_address": "0x5fe456c09d038e5e654354ee7deeb43f40866420"
+        },
+        {
+          "seq": 85,
+          "node": "evaluate_gaps",
+          "kind": "completed",
+          "message": "evaluate_gaps 완료",
+          "at": "2026-11-26T04:02:01.209926+00:00"
+        },
+        {
+          "seq": 86,
+          "node": "expand_investigation",
+          "kind": "started",
+          "message": "expand_investigation 실행",
+          "at": "2026-11-26T04:02:01.210310+00:00"
+        },
+        {
+          "seq": 87,
+          "node": "expand_investigation",
+          "kind": "completed",
+          "message": "상대방 0x5fe456c0… 실제 거래 3건 추가 조회",
+          "at": "2026-11-26T04:02:01.210731+00:00"
+        },
+        {
+          "seq": 88,
+          "node": "analyze_transactions",
+          "kind": "started",
+          "message": "analyze_transactions 실행",
+          "at": "2026-11-26T04:02:01.211034+00:00"
+        },
+        {
+          "seq": 89,
+          "node": "analyze_transactions",
+          "kind": "completed",
+          "message": "거래 특징 계산 / 상대방 14개 / 공식 목록 일치 0개",
+          "at": "2026-11-26T04:02:01.211455+00:00"
+        },
+        {
+          "seq": 90,
+          "node": "plan_retrieval",
+          "kind": "started",
+          "message": "plan_retrieval 실행",
+          "at": "2026-11-26T04:02:01.211746+00:00"
+        },
+        {
+          "seq": 91,
+          "node": "plan_retrieval",
+          "kind": "completed",
+          "message": "조사 사유와 관측 사실을 검색 질의로 구성",
+          "at": "2026-11-26T04:02:01.211983+00:00"
+        },
+        {
+          "seq": 92,
+          "node": "retrieve_guidance",
+          "kind": "started",
+          "message": "retrieve_guidance 실행",
+          "at": "2026-11-26T04:02:01.212313+00:00"
+        },
+        {
+          "seq": 93,
+          "node": "retrieve_guidance",
+          "kind": "completed",
+          "message": "실제 문서 5개 구간 검색 / 질의: virtual currency transaction patterns counterparty history risk based review business purpose source funds",
+          "at": "2026-11-26T04:02:01.213519+00:00"
+        },
+        {
+          "seq": 94,
+          "node": "evaluate_gaps",
+          "kind": "started",
+          "message": "evaluate_gaps 실행",
+          "at": "2026-11-26T04:02:01.213889+00:00"
+        },
+        {
+          "seq": 95,
+          "node": "evaluate_gaps",
+          "kind": "routing",
+          "message": "추가 조사 또는 검색 한도에 도달했습니다. 미확인 항목을 남깁니다.",
+          "at": "2026-11-26T04:02:01.214197+00:00",
+          "action": "report",
+          "evidence_ids": [
+            "fincen-advisory-p8-0"
+          ],
+          "target_address": "0xb0bac44173a65f79932f6d550df605eb235c628e"
+        },
+        {
+          "seq": 96,
+          "node": "evaluate_gaps",
+          "kind": "completed",
+          "message": "evaluate_gaps 완료",
+          "at": "2026-11-26T04:02:01.214453+00:00"
+        },
+        {
+          "seq": 97,
+          "node": "draft_report",
+          "kind": "started",
+          "message": "draft_report 실행",
+          "at": "2026-11-26T04:02:01.214780+00:00"
+        },
+        {
+          "seq": 98,
+          "node": "draft_report",
+          "kind": "completed",
+          "message": "거래 사실·검색 근거·미확인 항목을 연결한 보고서 초안 생성",
+          "at": "2026-11-26T04:02:01.215023+00:00"
+        },
+        {
+          "seq": 99,
+          "node": "human_review",
+          "kind": "completed",
+          "message": "담당자 결정: approve / 증빙: unverified",
+          "at": "2026-11-26T04:02:01.216300+00:00"
+        },
+        {
+          "seq": 100,
+          "node": "finalize_report",
+          "kind": "started",
+          "message": "finalize_report 실행",
+          "at": "2026-11-26T04:02:01.216774+00:00"
+        },
+        {
+          "seq": 101,
+          "node": "finalize_report",
+          "kind": "completed",
+          "message": "검토 의견을 반영해 보고서 저장 및 Workflow 종료",
+          "at": "2026-11-26T04:02:01.217061+00:00"
+        }
+      ]
+    },
+    {
+      "id": "TC-05",
+      "title": "제한된 정보로 판단 보류",
+      "address": "0x235e874b44be6093ef9e6b67e7417cbc79588bb6",
+      "blocks": [
+        26469938,
+        26470297
+      ],
+      "source_url": "https://eth.blockscout.com/api/v2/addresses/0x235e874b44be6093ef9e6b67e7417cbc79588bb6/transactions",
+      "snapshot_sha256": "025e05ed1018ea56d7f859e41ce233d23d4ddf41303dc9c7b7dc354e2d12f28f",
+      "collected_at": "2026-11-26T03:43:05.925009+00:00",
+      "passed": true,
+      "checks": {
+        "human_interrupt": true,
+        "citations_exist": true,
+        "terminal_status": true
+      },
+      "status": "DEFERRED",
+      "priority": "LOW",
+      "elapsed_seconds": 0.0085,
+      "searches": 1,
+      "retrieval_history": [
+        {
+          "query": "virtual currency transaction patterns counterparty history risk based review business purpose source funds",
+          "evidence_ids": [
+            "fincen-advisory-p8-0",
+            "ofac-guidance-p19-0",
+            "ofac-guidance-p9-0",
+            "fincen-advisory-p10-0",
+            "ofac-guidance-p19-280"
+          ],
+          "at": "2026-11-26T04:02:01.222270+00:00"
+        }
+      ],
+      "expansion_counts": [],
+      "events": [
+        {
+          "seq": 102,
+          "node": "intake_case",
+          "kind": "started",
+          "message": "intake_case 실행",
+          "at": "2026-11-26T04:02:01.218168+00:00"
+        },
+        {
+          "seq": 103,
+          "node": "intake_case",
+          "kind": "completed",
+          "message": "intake_case 완료",
+          "at": "2026-11-26T04:02:01.218437+00:00"
+        },
+        {
+          "seq": 104,
+          "node": "fetch_transactions",
+          "kind": "started",
+          "message": "fetch_transactions 실행",
+          "at": "2026-11-26T04:02:01.218747+00:00"
+        },
+        {
+          "seq": 105,
+          "node": "fetch_transactions",
+          "kind": "completed",
+          "message": "실제 거래 2건 확보 / real_api_snapshot",
+          "at": "2026-11-26T04:02:01.219295+00:00"
+        },
+        {
+          "seq": 106,
+          "node": "analyze_transactions",
+          "kind": "started",
+          "message": "analyze_transactions 실행",
+          "at": "2026-11-26T04:02:01.219646+00:00"
+        },
+        {
+          "seq": 107,
+          "node": "analyze_transactions",
+          "kind": "completed",
+          "message": "거래 특징 계산 / 상대방 2개 / 공식 목록 일치 0개",
+          "at": "2026-11-26T04:02:01.220059+00:00"
+        },
+        {
+          "seq": 108,
+          "node": "plan_retrieval",
+          "kind": "started",
+          "message": "plan_retrieval 실행",
+          "at": "2026-11-26T04:02:01.220361+00:00"
+        },
+        {
+          "seq": 109,
+          "node": "plan_retrieval",
+          "kind": "completed",
+          "message": "조사 사유와 관측 사실을 검색 질의로 구성",
+          "at": "2026-11-26T04:02:01.220614+00:00"
+        },
+        {
+          "seq": 110,
+          "node": "retrieve_guidance",
+          "kind": "started",
+          "message": "retrieve_guidance 실행",
+          "at": "2026-11-26T04:02:01.221038+00:00"
+        },
+        {
+          "seq": 111,
+          "node": "retrieve_guidance",
+          "kind": "completed",
+          "message": "실제 문서 5개 구간 검색 / 질의: virtual currency transaction patterns counterparty history risk based review business purpose source funds",
+          "at": "2026-11-26T04:02:01.222274+00:00"
+        },
+        {
+          "seq": 112,
+          "node": "evaluate_gaps",
+          "kind": "started",
+          "message": "evaluate_gaps 실행",
+          "at": "2026-11-26T04:02:01.222868+00:00"
+        },
+        {
+          "seq": 113,
+          "node": "evaluate_gaps",
+          "kind": "routing",
+          "message": "확보한 거래와 문서 근거를 정리합니다. 거래 목적·고객 정보는 공개 원장으로 확인할 수 없어 담당자에게 요청합니다.",
+          "at": "2026-11-26T04:02:01.223167+00:00",
+          "action": "report",
+          "evidence_ids": [
+            "fincen-advisory-p8-0",
+            "ofac-guidance-p19-0"
+          ],
+          "target_address": ""
+        },
+        {
+          "seq": 114,
+          "node": "evaluate_gaps",
+          "kind": "completed",
+          "message": "evaluate_gaps 완료",
+          "at": "2026-11-26T04:02:01.223388+00:00"
+        },
+        {
+          "seq": 115,
+          "node": "draft_report",
+          "kind": "started",
+          "message": "draft_report 실행",
+          "at": "2026-11-26T04:02:01.223730+00:00"
+        },
+        {
+          "seq": 116,
+          "node": "draft_report",
+          "kind": "completed",
+          "message": "거래 사실·검색 근거·미확인 항목을 연결한 보고서 초안 생성",
+          "at": "2026-11-26T04:02:01.223959+00:00"
+        },
+        {
+          "seq": 117,
+          "node": "human_review",
+          "kind": "completed",
+          "message": "담당자 결정: defer / 증빙: unverified",
+          "at": "2026-11-26T04:02:01.225120+00:00"
+        },
+        {
+          "seq": 118,
+          "node": "finalize_report",
+          "kind": "started",
+          "message": "finalize_report 실행",
+          "at": "2026-11-26T04:02:01.225543+00:00"
+        },
+        {
+          "seq": 119,
+          "node": "finalize_report",
+          "kind": "completed",
+          "message": "검토 의견을 반영해 보고서 저장 및 Workflow 종료",
+          "at": "2026-11-26T04:02:01.225794+00:00"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No ground truth for money laundering; no detection accuracy claimed",
+    "LLM and live Etherscan paths require credentials and are not covered here"
+  ]
+}

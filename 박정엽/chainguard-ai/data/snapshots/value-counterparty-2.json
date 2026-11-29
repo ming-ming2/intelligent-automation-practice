@@ -1,0 +1,122 @@
+{
+  "address": "0xb0bac44173a65f79932f6d550df605eb235c628e",
+  "source_url": "https://eth.blockscout.com/api/v2/addresses/0xb0bac44173a65f79932f6d550df605eb235c628e/transactions",
+  "collected_at": "2026-11-26T03:53:05.532694+00:00",
+  "raw_sha256": "d01159c44873ad65d9dedaa50f9ef1f5159ab5b5d34e77f4e50cf0d8e35e114f",
+  "transactions": [
+    {
+      "hash": "0xd6c669894cd35bc7995e639b0de5ed3283808aac63133062ed54038e6c5d424f",
+      "block": 26323780,
+      "timestamp": "2026-11-02T01:23:11.000000Z",
+      "from": "0xb0bac44173a65f79932f6d550df605eb235c628e",
+      "to": "0xbb0538eb428e2454102d70b53d18f0085f8db366",
+      "value_wei": "79983454423643787",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0x69212bc234781de6ed187ca827ecf987330a6fa10590eed0a72a1a257f3d5781",
+      "block": 26323778,
+      "timestamp": "2026-11-02T01:22:47.000000Z",
+      "from": "0xb0bac44173a65f79932f6d550df605eb235c628e",
+      "to": "0xb300000b72deaeb607a12d5f54773d1c19c7028d",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0xb93d459108ff7a6f48ba95b4b8f6b2dddf96fc39cf1f2d0d6ccda5051de2d5b4",
+      "block": 26323777,
+      "timestamp": "2026-11-02T01:22:35.000000Z",
+      "from": "0xb0bac44173a65f79932f6d550df605eb235c628e",
+      "to": "0xfccd6fbca272b4cc11069402f4123b070b7838f9",
+      "value_wei": "0",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0x09957d07d14972b4c55c4127fe115de96649cae211b2d65f4fc1206fe56186c8",
+      "block": 26323772,
+      "timestamp": "2026-11-02T01:21:35.000000Z",
+      "from": "0xd9188a1f280d81558ec2c9879800163dfc02aa51",
+      "to": "0xb0bac44173a65f79932f6d550df605eb235c628e",
+      "value_wei": "2067980000000000",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0x44bac24ccd40e2dbb581b802ea0f8157ff965c0f67345dc97c3ccb34d284b039",
+      "block": 26258536,
+      "timestamp": "2026-10-23T23:12:11.000000Z",
+      "from": "0xb0bac44173a65f79932f6d550df605eb235c628e",
+      "to": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "value_wei": "190705591030292",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0xdc0048051175de900bd947d4db8bd04521d6143397bfb0d2fba56c544abe4979",
+      "block": 26258503,
+      "timestamp": "2026-10-23T23:05:35.000000Z",
+      "from": "0xb0bac44173a65f79932f6d550df605eb235c628e",
+      "to": "0xb300000b72deaeb607a12d5f54773d1c19c7028d",
+      "value_wei": "24551863871456",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0x6d734e548fc21069ca66e0af1ee9324a1733ab2cb44ac525fd582282e8c8e377",
+      "block": 26258439,
+      "timestamp": "2026-10-23T22:52:47.000000Z",
+      "from": "0xb0bac44173a65f79932f6d550df605eb235c628e",
+      "to": "0xb300000b72deaeb607a12d5f54773d1c19c7028d",
+      "value_wei": "40564609575810096",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0xda89ea0ab58b417fc96b491cd3a14ab6a9c90f9fc2c238a3ae0c2e5cc1477fdd",
+      "block": 26258435,
+      "timestamp": "2026-10-23T22:51:59.000000Z",
+      "from": "0xdfd5293d8e347dfe59e90efd55b2956a1343963d",
+      "to": "0xb0bac44173a65f79932f6d550df605eb235c628e",
+      "value_wei": "40904590000000000",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0x34db29dbb4d75439583de53ea954133a12ec9a92347dca4037c3c809ab4e0158",
+      "block": 26232435,
+      "timestamp": "2026-10-20T07:55:11.000000Z",
+      "from": "0xb0bac44173a65f79932f6d550df605eb235c628e",
+      "to": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+      "value_wei": "73604354161448",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0xfc84d327a8a03b66dbc2e0f8d291ab7d517179a349e92dbc271f2c38593d6c5f",
+      "block": 26232419,
+      "timestamp": "2026-10-20T07:51:59.000000Z",
+      "from": "0xb0bac44173a65f79932f6d550df605eb235c628e",
+      "to": "0xb300000b72deaeb607a12d5f54773d1c19c7028d",
+      "value_wei": "21730868155000000",
+      "asset": "ETH",
+      "success": true
+    },
+    {
+      "hash": "0x1de6b8a3a0c094c0bae3ea954f1c514f692a309a187e325b0039da10dc62f66b",
+      "block": 26232414,
+      "timestamp": "2026-10-20T07:50:59.000000Z",
+      "from": "0x21a31ee1afc51d94c2efccaa2092ad1028285549",
+      "to": "0xb0bac44173a65f79932f6d550df605eb235c628e",
+      "value_wei": "21828000000000000",
+      "asset": "ETH",
+      "success": true
+    }
+  ],
+  "complete": true,
+  "scope": "Blockscout first page, normal transactions only; no internal/token transfers",
+  "start_block": 26232414,
+  "end_block": 26323780
+}
